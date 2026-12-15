@@ -81,48 +81,53 @@ h1,h2,h3,.o{font-family:Outfit,Inter,sans-serif;font-weight:300;line-height:1.02
 .dindex a b{font-family:Inter;font-weight:400;font-size:13px;color:var(--mutedd);font-variant-numeric:tabular-nums}
 .dindex a:hover{color:var(--lav);padding-left:12px}
 .dindex a:hover b{color:var(--lav)}
-/* destaques (bento) */
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4vw,52px) clamp(16px,2vw,28px)}
-.tile{display:flex;flex-direction:column;grid-column:span 7}
-.tile.s{grid-column:span 5}
-.tile-im{display:block;overflow:hidden;background:#d2d2d2;aspect-ratio:1.4;position:relative}
-.tile.s .tile-im{aspect-ratio:auto;flex:1;min-height:0}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.tile:hover img{transform:scale(1.045)}
-.tile-meta{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:baseline;padding-top:16px}
-.tt{font-family:Outfit;font-size:clamp(19px,1.6vw,24px);font-weight:400;letter-spacing:-.01em;line-height:1.2}
+/* faixa de logos */
+.mq{position:relative;overflow:hidden;display:flex;padding:30px 0;border-top:1px solid var(--lined);border-bottom:1px solid var(--lined);background:var(--dark)}
+.mq-in{display:flex;width:100%;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;align-items:center;flex:none;animation:mq 42s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-i{display:flex;align-items:center;justify-content:center;padding:0 clamp(32px,4vw,60px)}
+.mq-i img{height:calc(30px * var(--h));width:auto;max-width:none;opacity:.62;transition:opacity .3s}
+.mq-i:hover img{opacity:1}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* destaques */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(16px,1.8vw,26px)}
+.tile{display:block}
+.tile-im{display:block;position:relative;overflow:hidden;background:#d4d4d4;aspect-ratio:4/3;border-radius:4px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.tile:hover img{transform:scale(1.035)}
+.tile-meta{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding-top:16px;align-items:baseline}
+.tile-meta .n{grid-row:span 2;font-family:Outfit;font-size:14px;color:var(--lav);font-weight:400}
+.tt{font-family:Outfit;font-size:clamp(18px,1.4vw,21px);font-weight:400;letter-spacing:-.01em;line-height:1.25;transition:color .2s}
+.tile:hover .tt{color:#5b3fd1}
 .cat{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.arr{transition:transform .3s var(--ease),color .3s}
-.tile:hover .arr{transform:translate(3px,-3px);color:var(--lav)}
 /* catálogo */
 .catalog{background:var(--paper)}
-.cat-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
-.side{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;padding-right:6px;scrollbar-width:thin}
-.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff}
-.search input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0}
-.search svg{width:16px;height:16px;flex:none;opacity:.5}
-.fgroup{margin-top:28px}
-.fgroup .label{display:block;margin-bottom:8px}
-.fgroup button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:15px;text-align:left;transition:background .15s,color .15s}
-.fgroup button:hover{background:rgba(0,0,0,.05)}
-.fgroup button sup{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;vertical-align:baseline}
-.fgroup button.on{background:var(--ink);color:#fff}
-.fgroup button.on sup{color:#bbb}
-.fgroup button.zero{opacity:.35}
-.clear{margin-top:22px;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.fbar{position:sticky;top:0;z-index:5;margin:0 calc(var(--pad) * -1);padding:14px var(--pad);background:rgba(237,237,237,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:top .4s var(--ease)}
+body.hdr-on .fbar{top:64px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button sup{font-size:11px;color:var(--muted);vertical-align:baseline;font-variant-numeric:tabular-nums}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button.on sup{color:var(--lav)}
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.search{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;flex:1 1 240px;max-width:360px}
+.search input{flex:1;border:0;outline:0;background:none;font-size:14px;min-width:0}
+.search svg{width:15px;height:15px;flex:none;opacity:.5}
+.frow select{height:40px;padding:0 34px 0 16px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;font-size:14px;cursor:pointer}
+.frow select.set{border-color:var(--ink);background-color:var(--ink);color:#fff}
+.frow .sp{flex:1}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.count b{font-family:Outfit;font-weight:400;font-size:20px;color:var(--ink);margin-right:3px}
+.clear{font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
 .clear:hover{color:var(--ink)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--line)}
-.bar .count{font-size:15px}
-.bar .count b{font-family:Outfit;font-weight:400;font-size:22px;margin-right:4px}
-.active{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.active button{display:inline-flex;gap:8px;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--lav);color:var(--dark);font-size:13px;font-weight:400}
-.tools-r{display:flex;align-items:center;gap:10px}
-.tools-r select{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
 .view{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-.view button{height:36px;padding:0 14px;font-size:13px}
+.view button{height:38px;padding:0 14px;font-size:13px}
 .view button.on{background:var(--ink);color:#fff}
-.ftoggle{display:none;height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 22px}
+#out{margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 22px}
 .card{display:block;cursor:pointer}
 .card .im{position:relative;display:block;aspect-ratio:808/632;overflow:hidden;background:#dcdcdc}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
@@ -145,13 +150,16 @@ h1,h2,h3,.o{font-family:Outfit,Inter,sans-serif;font-weight:300;line-height:1.02
 .empty{padding:60px 0;text-align:center;color:var(--muted)}
 .more{display:flex;justify-content:center;margin-top:48px}
 /* clientes */
-.logos{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.logos li{position:relative;background:#fff;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:22px}
-.logos img{height:calc(34px * var(--h));max-width:78%;object-fit:contain;transition:transform .5s var(--ease)}
-.logos li:hover img{transform:scale(1.06)}
-.logos span{position:absolute;left:12px;bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#999;opacity:0;transition:opacity .2s}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--lined);border-left:1px solid var(--lined)}
+.logos li{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;padding:24px;border-right:1px solid var(--lined);border-bottom:1px solid var(--lined);transition:background .3s}
+.logos li:hover{background:rgba(255,255,255,.03)}
+.logos img{height:calc(38px * var(--h));width:auto;max-width:72%;object-fit:contain;opacity:.8;transition:opacity .3s,transform .5s var(--ease)}
+.logos li:hover img{opacity:1;transform:scale(1.04)}
+.logos span{position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mutedd);opacity:0;transition:opacity .2s}
 .logos li:hover span{opacity:1}
-.logos-note{margin-top:20px;font-size:13px;color:var(--muted)}
+.logos li.more-c{flex-direction:column;align-items:flex-start;justify-content:flex-end;text-align:left;color:var(--mutedd);font-size:14px;line-height:1.5}
+.logos li.more-c b{font-family:Outfit;font-weight:300;font-size:clamp(34px,3vw,48px);color:#fff;line-height:1}
+.logos-note{margin-top:20px;font-size:12px;color:var(--mutedd)}
 /* sobre */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,110px)}
 .about h2{font-size:clamp(52px,7vw,116px);color:var(--lav)}
@@ -229,15 +237,17 @@ footer a:hover{color:#fff}
  .hero,.about,.exp,.chead,.sec-head{grid-template-columns:1fr}
  .sec-head p{justify-self:start}
  .exp>div:first-child{position:static}
- .cat-wrap{grid-template-columns:1fr}
- .side{position:static;max-height:none;display:none;padding:20px;background:#fff;border-radius:16px;margin-bottom:8px}
- .side.open{display:block}
- .ftoggle{display:inline-flex;align-items:center}
+ .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
  .related .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
- .bento{grid-template-columns:1fr}.tile,.tile.s{grid-column:auto}.tile .tile-im,.tile.s .tile-im{aspect-ratio:4/3;flex:none}
- .tile-meta .cat{display:none}
+ .feat{grid-template-columns:1fr}
+ .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mq{padding:22px 0}.mq-i img{height:calc(22px * var(--h))}
+ .search{max-width:none;flex-basis:100%}
+ .frow select{flex:1 1 40%}
+ .frow .sp{display:none}
  .svc,.links{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr;gap:26px 12px}
  .card h3{font-size:16px}
@@ -251,7 +261,7 @@ footer a:hover{color:#fff}
  .cbar .ctr{display:none}
  .facts{gap:20px}
  .hero .ctas .btn{flex:1;justify-content:center}
- .bar .view{display:none}
+ .view{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-r]{opacity:1;transform:none}}
 </style>
@@ -279,65 +289,60 @@ footer a:hover{color:#fff}
   </div>
   <div class="dindex"><span class="label">Catálogo por disciplina</span><ul><li><a href="#catalogo" data-disc="branding"><span>Branding &amp; Identidade</span><b>27</b></a></li><li><a href="#catalogo" data-disc="web"><span>Web &amp; UI</span><b>04</b></a></li><li><a href="#catalogo" data-disc="motion"><span>Motion &amp; Vídeo</span><b>26</b></a></li><li><a href="#catalogo" data-disc="social"><span>Social &amp; Campanhas</span><b>16</b></a></li><li><a href="#catalogo" data-disc="editorial"><span>Editorial &amp; Apresentações</span><b>06</b></a></li><li><a href="#catalogo" data-disc="ilustra"><span>Ilustração &amp; 3D</span><b>10</b></a></li></ul></div>
 </section>
+<div class="mq" aria-label="Clientes"><div class="mq-in"><div class="mq-track"><span class="mq-i"><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></span><span class="mq-i"><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></span><span class="mq-i"><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></span><span class="mq-i"><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></span><span class="mq-i"><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></span><span class="mq-i"><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></span><span class="mq-i"><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></span><span class="mq-i"><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></span><span class="mq-i"><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></span><span class="mq-i"><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></span><span class="mq-i"><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></span></div><div class="mq-track" aria-hidden="true"><span class="mq-i"><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></span><span class="mq-i"><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></span><span class="mq-i"><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></span><span class="mq-i"><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></span><span class="mq-i"><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></span><span class="mq-i"><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></span><span class="mq-i"><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></span><span class="mq-i"><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></span><span class="mq-i"><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></span><span class="mq-i"><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></span><span class="mq-i"><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></span></div></div></div>
 
 <section id="destaques" class="sec light">
-  <div class="sec-head"><div><div class="k"><b>01</b><span class="label">Destaques</span></div><h2>Cases em<br>destaque</h2></div><p>Seis projetos recentes, com galeria completa. Abra qualquer um para ver o case, a ficha técnica e projetos parecidos.</p></div>
-  <div class="bento">
-    <a class="tile b" href="#p258503757" data-open="258503757" data-r>
+  <div class="sec-head"><div><div class="k"><b>01</b><span class="label">Destaques</span></div><h2>Cases em<br>destaque</h2></div><p>Seis projetos recentes com galeria completa. Abra qualquer um para ver o case, a ficha técnica e projetos parecidos.</p></div>
+  <div class="feat">
+    <a class="tile" href="#p258503757" data-open="258503757" data-r>
       <span class="tile-im"><img src="p258503757_5.jpg" alt="Site institucional Residia" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">Site institucional Residia</span><span class="cat">Web &amp; UI · 2026</span><span class="arr" aria-hidden="true">↗</span></span>
+      <span class="tile-meta"><span class="n">01</span><span class="tt">Site institucional Residia</span><span class="cat">Web &amp; UI · 2026</span></span>
     </a>
-    <a class="tile s" href="#p258919771" data-open="258919771" data-r>
-      <span class="tile-im"><img src="p258919771_cover_s.jpg" alt="Estrela Negra — identidade e vídeos" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">Estrela Negra — identidade e vídeos</span><span class="cat">Motion &amp; Vídeo · 2026</span><span class="arr" aria-hidden="true">↗</span></span>
+    <a class="tile" href="#p258919771" data-open="258919771" data-r>
+      <span class="tile-im"><img src="p258919771_cover.jpg" alt="Estrela Negra — identidade e vídeos" loading="lazy"></span>
+      <span class="tile-meta"><span class="n">02</span><span class="tt">Estrela Negra — identidade e vídeos</span><span class="cat">Motion &amp; Vídeo · 2026</span></span>
     </a>
-    <a class="tile s" href="#p252143627" data-open="252143627" data-r>
-      <span class="tile-im"><img src="p252143627_0_s.jpg" alt="Galpão" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">Galpão</span><span class="cat">Branding &amp; Identidade · 2026</span><span class="arr" aria-hidden="true">↗</span></span>
-    </a>
-    <a class="tile b" href="#p235438801" data-open="235438801" data-r>
+    <a class="tile" href="#p235438801" data-open="235438801" data-r>
       <span class="tile-im"><img src="p235438801_2.jpg" alt="L&#x27;essence" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">L&#x27;essence</span><span class="cat">Branding &amp; Identidade · 2026</span><span class="arr" aria-hidden="true">↗</span></span>
+      <span class="tile-meta"><span class="n">03</span><span class="tt">L&#x27;essence</span><span class="cat">Branding &amp; Identidade · 2026</span></span>
     </a>
-    <a class="tile b" href="#p202036527" data-open="202036527" data-r>
+    <a class="tile" href="#p252143627" data-open="252143627" data-r>
+      <span class="tile-im"><img src="p252143627_0.jpg" alt="Galpão" loading="lazy"></span>
+      <span class="tile-meta"><span class="n">04</span><span class="tt">Galpão</span><span class="cat">Branding &amp; Identidade · 2026</span></span>
+    </a>
+    <a class="tile" href="#p202036527" data-open="202036527" data-r>
       <span class="tile-im"><img src="p202036527_1.jpg" alt="PBS Space Time" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">PBS Space Time</span><span class="cat">Motion &amp; Vídeo · 2024</span><span class="arr" aria-hidden="true">↗</span></span>
+      <span class="tile-meta"><span class="n">05</span><span class="tt">PBS Space Time</span><span class="cat">Motion &amp; Vídeo · 2024</span></span>
     </a>
-    <a class="tile s" href="#p243915149" data-open="243915149" data-r>
-      <span class="tile-im"><img src="p243915149_0_s.jpg" alt="Dev&amp;Co" loading="lazy"></span>
-      <span class="tile-meta"><span class="tt">Dev&amp;Co</span><span class="cat">Branding &amp; Identidade · 2026</span><span class="arr" aria-hidden="true">↗</span></span>
+    <a class="tile" href="#p243915149" data-open="243915149" data-r>
+      <span class="tile-im"><img src="p243915149_0.jpg" alt="Dev&amp;Co" loading="lazy"></span>
+      <span class="tile-meta"><span class="n">06</span><span class="tt">Dev&amp;Co</span><span class="cat">Branding &amp; Identidade · 2026</span></span>
     </a>
   </div>
 </section>
 
 <section id="catalogo" class="sec catalog">
-  <div class="sec-head"><div><div class="k"><b>02</b><span class="label">Catálogo</span></div><h2>Todos os<br>projetos</h2></div><p>89 projetos de 2015 a 2026, organizados por disciplina, setor e período. Use a busca para encontrar por cliente, ferramenta ou ano.</p></div>
-  <div class="cat-wrap">
-    <aside class="side" aria-label="Filtros">
-      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar cliente, ferramenta…" aria-label="Buscar no catálogo"></label>
-      <div class="fgroup"><span class="label">Disciplina</span><div id="f-d"></div></div>
-      <div class="fgroup"><span class="label">Período</span><div id="f-p"></div></div>
-      <div class="fgroup"><span class="label">Setor</span><div id="f-s"></div></div>
-      <button class="clear" id="clear">Limpar filtros</button>
-    </aside>
-    <div>
-      <div class="bar">
-        <div><div class="count" id="count" aria-live="polite"></div><div class="active" id="active"></div></div>
-        <div class="tools-r">
-          <button class="ftoggle">Filtros <span id="nf"></span></button>
-          <select id="sort" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="old">Mais antigos</option><option value="az">A–Z</option><option value="case">Cases completos primeiro</option></select>
-          <div class="view" role="group" aria-label="Visualização"><button class="on" data-v="grid">Grade</button><button data-v="list">Lista</button></div>
-        </div>
-      </div>
-      <div id="out" class="grid"></div>
-      <div class="more" id="more"><button class="btn ghost light"></button></div>
+  <div class="sec-head"><div><div class="k"><b>02</b><span class="label">Catálogo</span></div><h2>Todos os<br>projetos</h2></div><p>89 projetos de 2015 a 2026, por disciplina, período e setor. Busque por cliente, ferramenta ou ano.</p></div>
+  <div class="fbar" role="search">
+    <div class="chips" id="f-d"><button data-d="">Todos <sup>89</sup></button><button data-d="branding">Branding &amp; Identidade <sup>27</sup></button><button data-d="web">Web &amp; UI <sup>4</sup></button><button data-d="motion">Motion &amp; Vídeo <sup>26</sup></button><button data-d="social">Social &amp; Campanhas <sup>16</sup></button><button data-d="editorial">Editorial &amp; Apresentações <sup>6</sup></button><button data-d="ilustra">Ilustração &amp; 3D <sup>10</sup></button></div>
+    <div class="frow">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar cliente, ferramenta, ano…" aria-label="Buscar no catálogo"></label>
+      <select id="f-p" aria-label="Período"></select>
+      <select id="f-s" aria-label="Setor"></select>
+      <button class="clear" id="clear">Limpar</button>
+      <span class="sp"></span>
+      <span class="count" id="count" aria-live="polite"></span>
+      <select id="sort" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="old">Mais antigos</option><option value="az">A–Z</option><option value="case">Cases primeiro</option></select>
+      <div class="view" role="group" aria-label="Visualização"><button class="on" data-v="grid">Grade</button><button data-v="list">Lista</button></div>
     </div>
   </div>
+  <div id="out" class="grid"></div>
+  <div class="more" id="more"><button class="btn ghost light"></button></div>
 </section>
 
-<section id="clientes" class="sec light">
+<section id="clientes" class="sec dark">
   <div class="sec-head"><div><div class="k"><b>03</b><span class="label">Clientes</span></div><h2>Marcas com<br>que trabalhei</h2></div><p>Projetos feitos direto para a marca ou por agências e estúdios onde atuei.</p></div>
-  <ul class="logos"><li data-r><img src="logo-rdmedicine.png" alt="RD Medicine" style="--h:1.0" loading="lazy"><span>RD Medicine</span></li><li data-r><img src="logo-sanofi.svg" alt="Sanofi" style="--h:1.0" loading="lazy"><span>Sanofi</span></li><li data-r><img src="logo-porsche.svg" alt="Porsche" style="--h:0.75" loading="lazy"><span>Porsche</span></li><li data-r><img src="logo-pbs.svg" alt="PBS" style="--h:1.15" loading="lazy"><span>PBS</span></li><li data-r style="background:#2C1266"><img src="logo-copag.png" alt="Copag" style="--h:1.5" loading="lazy"><span>Copag</span></li><li data-r><img src="logo-pokemon.svg" alt="Pokémon" style="--h:1.3" loading="lazy"><span>Pokémon</span></li><li data-r><img src="logo-openenglish.png" alt="Open English" style="--h:1.1" loading="lazy"><span>Open English</span></li><li data-r><img src="logo-tresemme.png" alt="TRESemmé" style="--h:1.3" loading="lazy"><span>TRESemmé</span></li><li data-r><img src="logo-udiaco.png" alt="Udiaço" style="--h:1.35" loading="lazy"><span>Udiaço</span></li><li data-r><img src="logo-gwm.png" alt="GWM" style="--h:0.9" loading="lazy"><span>GWM</span></li><li data-r><img src="logo-jeep.svg" alt="Jeep" style="--h:1.15" loading="lazy"><span>Jeep</span></li></ul>
+  <ul class="logos"><li data-r><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8" loading="lazy"><span>RD Medicine</span></li><li data-r><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95" loading="lazy"><span>Sanofi</span></li><li data-r><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5" loading="lazy"><span>Porsche</span></li><li data-r><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05" loading="lazy"><span>PBS</span></li><li data-r><img src="logo-w-copag.png" alt="Copag" style="--h:1.3" loading="lazy"><span>Copag</span></li><li data-r><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25" loading="lazy"><span>Pokémon</span></li><li data-r><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05" loading="lazy"><span>Open English</span></li><li data-r><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8" loading="lazy"><span>TRESemmé</span></li><li data-r><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25" loading="lazy"><span>Udiaço</span></li><li data-r><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75" loading="lazy"><span>GWM</span></li><li data-r><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1" loading="lazy"><span>Jeep</span></li><li class="more-c" data-r><b>+46</b>outras marcas no catálogo</li></ul>
   <p class="logos-note">Logotipos são marcas registradas dos respectivos donos e aparecem aqui só para identificar clientes atendidos.</p>
 </section>
 
@@ -410,7 +415,7 @@ const PER={a:['2024 — 2026',y=>y>=2024],b:['2021 — 2023',y=>y>=2021&&y<=2023
 const st={d:null,s:null,p:null,q:'',sort:'rec',view:'grid',lim:24};
 // topo
 const hdr=$('.top');let ly=scrollY;
-addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('hide',y>ly&&y>500&&!$('.mnav.open'));ly=y},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY;const h=y>ly&&y>500&&!$('.mnav.open');hdr.classList.toggle('hide',h);document.body.classList.toggle('hdr-on',!h);ly=y},{passive:true});
 const navs=$$('.nav a');
 const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 $$('main section[id]').forEach(s=>so.observe(s));
@@ -423,21 +428,18 @@ const watch=()=>$$('[data-r]:not(.in)').forEach(el=>ro.observe(el));watch();
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function match(d,skip){return(skip==='d'||!st.d||d.d===st.d)&&(skip==='s'||!st.s||d.s===st.s)&&(skip==='p'||!st.p||PER[st.p][1](d.y))&&(!st.q||norm(d.t+' '+d.cl+' '+DISC[d.d]+' '+SET[d.s]+' '+d.tools+' '+d.y).includes(norm(st.q)))}
 function list(){let r=D.filter(d=>match(d));if(st.sort==='old')r=[...r].reverse();if(st.sort==='az')r=[...r].sort((a,b)=>a.t.localeCompare(b.t,'pt'));if(st.sort==='case')r=[...r].sort((a,b)=>(b.full||0)-(a.full||0));return r}
-function facet(id,key,labels,test){const box=$(id);box.innerHTML='';
- const all=document.createElement('button');all.innerHTML='Todos <sup>'+D.filter(d=>match(d,key)).length+'</sup>';all.className=st[key]?'':'on';all.onclick=()=>{st[key]=null;st.lim=24;render()};box.appendChild(all);
- Object.entries(labels).forEach(([k,v])=>{const n=D.filter(d=>match(d,key)&&test(d,k)).length;if(!n&&st[key]!==k&&key==='s')return;
-  const b=document.createElement('button');b.innerHTML=(Array.isArray(v)?v[0]:v)+' <sup>'+n+'</sup>';b.className=(st[key]===k?'on':'')+(n?'':' zero');b.onclick=()=>{st[key]=st[key]===k?null:k;st.lim=24;render()};box.appendChild(b)})}
+function chips(){const n=k=>D.filter(d=>match(d,'d')&&(!k||d.d===k)).length;
+ $$('#f-d button').forEach(b=>{const k=b.dataset.d;b.classList.toggle('on',(st.d||'')===k);b.querySelector('sup').textContent=n(k)})}
+function sel(id,key,labels,test,ph){const s=$(id);const opts=Object.entries(labels).map(([k,v])=>[k,Array.isArray(v)?v[0]:v,D.filter(d=>match(d,key)&&test(d,k)).length]).filter(o=>o[2]||st[key]===o[0]);
+ s.innerHTML='<option value="">'+ph+'</option>'+opts.map(o=>'<option value="'+o[0]+'">'+o[1]+' ('+o[2]+')</option>').join('');s.value=st[key]||'';s.classList.toggle('set',!!st[key])}
 const card=d=>'<a class="card" href="#p'+d.id+'" data-open="'+d.id+'"><span class="im"><img src="'+d.c+'" alt="" loading="lazy">'+(d.full?'<span class="badge"><i>●</i> Case completo</span>':'')+'</span><h3>'+d.t+'</h3><div class="m"><span>'+d.cl+'</span><span>'+d.y+'</span></div><div class="dl">'+DISC[d.d]+'</div></a>';
 const row=d=>'<li><a href="#p'+d.id+'" data-open="'+d.id+'"><span class="y">'+d.y+'</span><img src="'+d.c+'" alt="" loading="lazy"><span class="t">'+d.t+(d.full?'<i>Case</i>':'')+'</span><span class="cl">'+d.cl+'</span><span class="d">'+DISC[d.d]+'</span><span aria-hidden="true">→</span></a></li>';
 let cur=[];
 function render(){
- facet('#f-d','d',DISC,(d,k)=>d.d===k);facet('#f-s','s',SET,(d,k)=>d.s===k);facet('#f-p','p',PER,(d,k)=>PER[k][1](d.y));
+ chips();sel('#f-p','p',PER,(d,k)=>PER[k][1](d.y),'Todos os períodos');sel('#f-s','s',SET,(d,k)=>d.s===k,'Todos os setores');
  cur=list();const vis=cur.slice(0,st.lim);
  $('#count').innerHTML='<b>'+cur.length+'</b> '+(cur.length===1?'projeto':'projetos');
- const act=[];if(st.d)act.push(['d',DISC[st.d]]);if(st.s)act.push(['s',SET[st.s]]);if(st.p)act.push(['p',PER[st.p][0]]);if(st.q)act.push(['q','“'+st.q+'”']);
- $('#active').innerHTML=act.map(a=>'<button data-k="'+a[0]+'">'+a[1]+' ✕</button>').join('');
- $$('#active button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;st[k]=k==='q'?'':null;if(k==='q')$('#q').value='';render()});
- $('#clear').style.display=act.length?'':'none';$('#nf').textContent=act.length?'('+act.length+')':'';
+ const nact=[st.d,st.s,st.p,st.q].filter(Boolean).length;$('#clear').style.display=nact?'':'none';
  const out=$('#out');
  if(!cur.length){out.className='';out.innerHTML='<p class="empty">Nenhum projeto com esses filtros. <button class="clear" onclick="document.getElementById(\'clear\').click()">Limpar filtros</button></p>'}
  else if(st.view==='grid'){out.className='grid';out.innerHTML=vis.map(card).join('')}
@@ -449,7 +451,8 @@ let qt;$('#q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>
 $('#sort').onchange=ev=>{st.sort=ev.target.value;render()};
 $$('.view button').forEach(b=>b.onclick=()=>{st.view=b.dataset.v;$$('.view button').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('#clear').onclick=()=>{st.d=st.s=st.p=null;st.q='';$('#q').value='';st.lim=24;render()};
-$('.ftoggle').onclick=()=>$('.side').classList.toggle('open');
+$$('#f-d button').forEach(b=>b.onclick=()=>{st.d=b.dataset.d||null;st.lim=24;render()});
+['p','s'].forEach(k=>$('#f-'+k).onchange=ev=>{st[k]=ev.target.value||null;st.lim=24;render()});
 $$('[data-disc]').forEach(a=>a.addEventListener('click',()=>{st.d=a.dataset.disc;st.s=st.p=null;st.q='';$('#q').value='';st.lim=24;render()}));
 render();
 // copiar e-mail
