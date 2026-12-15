@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Porciúncula — Portfólio · Design & Motion</title>
+<meta name="description" content="Bruno Porciúncula — Designer Sênior, Motion Designer e Diretor de Arte. Identidade visual, branding, motion design e direção de arte. São Paulo, SP.">
+<meta property="og:title" content="Bruno Porciúncula — Portfólio · Design & Motion">
+<meta property="og:description" content="Identidade visual, branding, motion design e direção de arte.">
+<meta property="og:image" content="p258503757_cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231A1C20'/%3E%3Cg stroke='%23A98CFF' stroke-width='14'%3E%3Cline x1='50' y1='12' x2='50' y2='88'/%3E%3Cline x1='17' y1='31' x2='83' y2='69'/%3E%3Cline x1='17' y1='69' x2='83' y2='31'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1A1C20;--light:#E4E4E4;--ink:#262626;--muted:#6b6b6b;--lav:#A98CFF;--line:rgba(38,38,38,.18);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--light);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,.outfit{font-family:Outfit,Inter,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.dark{background:var(--dark);color:#EDEDED}
+.dark .muted{color:#9a9ca3}
+.muted{color:var(--muted)}
+.lav{color:var(--lav)}
+section{padding:clamp(72px,11vw,150px) var(--pad);position:relative}
+.ast{width:clamp(36px,4vw,56px);height:auto;color:currentColor}
+/* topo em 3 colunas, como o cabeçalho dos slides */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr 1fr auto;gap:16px;padding:18px var(--pad);font-size:13px;mix-blend-mode:difference;color:#fff}
+.top a{text-decoration:none}
+.top nav{display:flex;gap:22px}
+.top nav a:hover{color:var(--lav)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,64px);padding-top:110px}
+.hero-img{aspect-ratio:4/5;max-height:72svh;background:#2a2c31}
+.hero h1{font-size:clamp(64px,11vw,176px);font-weight:300}
+.hero h1 span{display:block}
+.hero h1 span+span{padding-left:.6em}
+.hero p{margin-top:22px;font-size:clamp(14px,1.2vw,17px);max-width:34ch}
+.hero .ast{position:absolute;right:var(--pad);bottom:var(--pad)}
+/* sobre */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:end}
+.intro h2{font-size:clamp(44px,6vw,92px)}
+.intro .img{aspect-ratio:16/7}
+.intro p{max-width:62ch;margin-top:28px;font-size:clamp(15px,1.15vw,17px)}
+/* método */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.method .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;grid-column:1/-1;font-size:15px;max-width:1100px}
+.method h2{font-size:clamp(48px,7vw,108px);color:var(--lav);margin-top:clamp(40px,8vw,120px)}
+.method .ast{width:clamp(90px,12vw,180px);justify-self:end;align-self:end;color:#ececec}
+/* o que faço */
+.do h2{font-size:18px;font-weight:500;margin-bottom:28px}
+.do .wide{aspect-ratio:21/6;margin-bottom:40px}
+.do .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px)}
+.do h3{font-size:clamp(22px,2vw,28px);margin-bottom:10px}
+.do .three p{font-size:15px}
+.num-row{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,96px);margin-top:clamp(48px,7vw,96px);align-items:baseline}
+.num-row div{display:flex;gap:14px;align-items:baseline}
+.big{font-family:Outfit;font-size:clamp(44px,5vw,72px);font-weight:400}
+/* projetos */
+.projects-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
+.projects-head h2{font-size:clamp(64px,10vw,160px);font-weight:300}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px)}
+.card{all:unset;cursor:pointer;display:block}
+.card-img{display:block;aspect-ratio:4/3;overflow:hidden;background:#cfcfcf}
+.card img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover img,.card:focus-visible img{transform:scale(1.04)}
+.card:focus-visible{outline:2px solid var(--lav);outline-offset:6px}
+.card-meta{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+.num{font-family:Outfit;font-size:20px}
+.card-t{font-family:Outfit;font-size:clamp(18px,1.6vw,24px)}
+.cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+/* experiência */
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
+.exp h2{font-size:clamp(48px,6vw,92px)}
+.jobs{list-style:none}
+.jobs li{display:grid;grid-template-columns:130px 1fr 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.jobs .y{color:var(--muted);font-size:13px}
+.jobs .r{font-weight:400}
+.award{margin-top:44px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.award .q{font-family:Outfit;font-size:72px;line-height:.8;color:var(--lav)}
+.award p{font-family:Outfit;font-size:clamp(20px,2vw,28px);line-height:1.25}
+.award small{display:block;margin-top:10px;font-family:Inter;font-size:13px;color:var(--muted)}
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.contact h2{font-size:clamp(72px,11vw,170px);font-weight:300}
+.contact h2 span{display:block}
+.rows a,.rows div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none;font-size:15px}
+.rows a:hover span:last-child{color:var(--lav)}
+.rows span:first-child{color:#9a9ca3}
+.cv{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-size:14px}
+.btn:hover{background:var(--lav);border-color:var(--lav);color:var(--dark)}
+footer{padding:28px var(--pad);display:flex;justify-content:space-between;font-size:12px;border-top:1px solid rgba(255,255,255,.12)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:var(--dark);color:#ededed;display:none;overflow:auto}
+.lb.open{display:block}
+.lb-in{padding:96px var(--pad) 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,64px)}
+.lb-info{position:sticky;top:96px;align-self:start}
+.lb-info h3{font-size:clamp(36px,4vw,60px);margin:10px 0 18px}
+.lb-info p{font-size:15px;margin-bottom:12px}
+.lb-imgs{display:grid;gap:16px}
+.lb-imgs img{height:auto}
+.lb-close{all:unset;position:fixed;top:18px;right:var(--pad);z-index:60;cursor:pointer;color:#fff;font-size:13px;padding:8px 14px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:var(--dark)}
+.lb-close:hover{border-color:var(--lav);color:var(--lav)}
+@media (max-width:820px){
+ .top{grid-template-columns:1fr auto;font-size:12px;gap:10px} .top .mid{display:none} .top nav{gap:12px}
+ .hero,.intro,.method,.exp,.contact,.lb-in{grid-template-columns:1fr}
+ .hero{padding-top:90px} .hero-img{order:2;max-height:56svh;width:100%}
+ .method .cols,.do .three{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ .jobs li{grid-template-columns:1fr;gap:2px}
+ .lb-info{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#inicio">Bruno Porciúncula</a>
+  <span class="mid">Portfólio · Design &amp; Motion</span>
+  <nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+</header>
+
+<main>
+<section id="inicio" class="hero dark">
+  <div class="hero-img"><img src="p258503757_cover.jpg" alt="Site institucional Residia em um notebook" fetchpriority="high"></div>
+  <div>
+    <h1><span>Portfólio</span><span>Design</span></h1>
+    <p class="muted">Bruno Porciúncula · Designer Sênior, Motion Designer e Diretor de Arte · São Paulo</p>
+  </div>
+  <svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="butt"><line x1="50" y1="6" x2="50" y2="94"/><line x1="12" y1="28" x2="88" y2="72"/><line x1="12" y1="72" x2="88" y2="28"/></g></svg>
+</section>
+
+<section id="sobre">
+  <div class="intro">
+    <div><h2>Olá, eu sou<br>o Bruno</h2>
+      <p>Designer Sênior, Motion Designer e Diretor de Arte com mais de 11 anos em identidade visual, branding, direção de arte, motion design e edição de vídeo. Já criei para Sanofi, Porsche, Copag (Pokémon) e Grupo Selmi, e animei física e astronomia para o canal PBS Space Time (EUA). Hoje sou Designer Sênior na RD Medicine, em São Paulo.</p>
+    </div>
+    <div class="img"><img src="p252143627_0.jpg" alt="Embalagens da marca Galpão" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="method">
+    <div class="cols">
+      <p class="muted">Venho da publicidade e cursei licenciatura em Física. Essa mistura virou método: entender o problema a fundo, organizar a informação e só então desenhar. Sistemas visuais claros, que funcionam em todos os pontos de contato.</p>
+      <p class="muted">No motion, o mesmo cuidado: transformar conceitos complexos em imagens simples. Uso IA generativa e automação com IA via MCP (Model Context Protocol) para explorar caminhos e produzir mais rápido, sem abrir mão da direção de arte.</p>
+    </div>
+    <h2>Rigor e<br>curiosidade</h2>
+    <svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="butt"><line x1="50" y1="6" x2="50" y2="94"/><line x1="12" y1="28" x2="88" y2="72"/><line x1="12" y1="72" x2="88" y2="28"/></g></svg>
+  </div>
+</section>
+
+<section class="do">
+  <h2>O que eu faço</h2>
+  <div class="wide"><img src="p202036527_0.jpg" alt="Canal PBS Space Time" loading="lazy"></div>
+  <div class="three">
+    <div><h3>Branding e identidade</h3><p class="muted">Do conceito ao manual de marca, com rebranding completo e aplicação em todos os pontos de contato.</p></div>
+    <div><h3>Motion e vídeo</h3><p class="muted">Animação 2D, motion graphics, VFX e edição para campanhas, redes sociais, TV e divulgação científica.</p></div>
+    <div><h3>Direção de arte</h3><p class="muted">Key Visuals, desdobramentos, social media, landing pages e liderança de times criativos.</p></div>
+  </div>
+  <div class="num-row">
+    <div><span class="big">+11</span><span class="muted">anos de experiência</span></div>
+    <div><span class="big">+80</span><span class="muted">projetos no Behance</span></div>
+    <div><span class="big">4</span><span class="muted">frentes: marca, motion, web e ciência</span></div>
+  </div>
+</section>
+
+<section id="projetos" class="dark">
+  <div class="projects-head"><h2>Projetos</h2><svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="butt"><line x1="50" y1="6" x2="50" y2="94"/><line x1="12" y1="28" x2="88" y2="72"/><line x1="12" y1="72" x2="88" y2="28"/></g></svg></div>
+  <div class="grid">
+      <button class="card" data-id="258503757" aria-label="Abrir projeto Site institucional Residia">
+        <span class="card-img"><img src="p258503757_cover.jpg" alt="Site institucional Residia" loading="lazy"></span>
+        <span class="card-meta"><span class="num">01</span><span class="card-t">Site institucional Residia</span><span class="cat">Web &amp; UI</span></span>
+      </button>
+      <button class="card" data-id="258919771" aria-label="Abrir projeto Estrela Negra">
+        <span class="card-img"><img src="p258919771_cover.jpg" alt="Estrela Negra" loading="lazy"></span>
+        <span class="card-meta"><span class="num">02</span><span class="card-t">Estrela Negra</span><span class="cat">Branding &amp; Motion</span></span>
+      </button>
+      <button class="card" data-id="243915149" aria-label="Abrir projeto Dev&amp;Co — Branding">
+        <span class="card-img"><img src="p243915149_cover.jpg" alt="Dev&amp;Co — Branding" loading="lazy"></span>
+        <span class="card-meta"><span class="num">03</span><span class="card-t">Dev&amp;Co — Branding</span><span class="cat">Branding</span></span>
+      </button>
+      <button class="card" data-id="252143627" aria-label="Abrir projeto Galpão">
+        <span class="card-img"><img src="p252143627_cover.jpg" alt="Galpão" loading="lazy"></span>
+        <span class="card-meta"><span class="num">04</span><span class="card-t">Galpão</span><span class="cat">Branding</span></span>
+      </button>
+      <button class="card" data-id="240084509" aria-label="Abrir projeto Udiaço — identidade">
+        <span class="card-img"><img src="p240084509_cover.jpg" alt="Udiaço — identidade" loading="lazy"></span>
+        <span class="card-meta"><span class="num">05</span><span class="card-t">Udiaço — identidade</span><span class="cat">Branding</span></span>
+      </button>
+      <button class="card" data-id="235438801" aria-label="Abrir projeto L&#x27;essence">
+        <span class="card-img"><img src="p235438801_cover.jpg" alt="L&#x27;essence" loading="lazy"></span>
+        <span class="card-meta"><span class="num">06</span><span class="card-t">L&#x27;essence</span><span class="cat">Branding</span></span>
+      </button>
+      <button class="card" data-id="202036527" aria-label="Abrir projeto PBS Space Time">
+        <span class="card-img"><img src="p202036527_cover.jpg" alt="PBS Space Time" loading="lazy"></span>
+        <span class="card-meta"><span class="num">07</span><span class="card-t">PBS Space Time</span><span class="cat">Motion &amp; Ciência</span></span>
+      </button>
+      <button class="card" data-id="182656139" aria-label="Abrir projeto Copag — Baralhos &amp; Games">
+        <span class="card-img"><img src="p182656139_cover.jpg" alt="Copag — Baralhos &amp; Games" loading="lazy"></span>
+        <span class="card-meta"><span class="num">08</span><span class="card-t">Copag — Baralhos &amp; Games</span><span class="cat">Campanhas</span></span>
+      </button>
+      <button class="card" data-id="161005071" aria-label="Abrir projeto Condomínio Almarias">
+        <span class="card-img"><img src="p161005071_cover.jpg" alt="Condomínio Almarias" loading="lazy"></span>
+        <span class="card-meta"><span class="num">09</span><span class="card-t">Condomínio Almarias</span><span class="cat">Branding</span></span>
+      </button>
+      <button class="card" data-id="100922573" aria-label="Abrir projeto Royal Horse — VFX &amp; motion">
+        <span class="card-img"><img src="p100922573_cover.jpg" alt="Royal Horse — VFX &amp; motion" loading="lazy"></span>
+        <span class="card-meta"><span class="num">10</span><span class="card-t">Royal Horse — VFX &amp; motion</span><span class="cat">Motion</span></span>
+      </button>
+      <button class="card" data-id="204359727" aria-label="Abrir projeto Open English — pós-produção">
+        <span class="card-img"><img src="p204359727_cover.jpg" alt="Open English — pós-produção" loading="lazy"></span>
+        <span class="card-meta"><span class="num">11</span><span class="card-t">Open English — pós-produção</span><span class="cat">Motion &amp; Vídeo</span></span>
+      </button>
+      <button class="card" data-id="202059629" aria-label="Abrir projeto Demo Reel 2024">
+        <span class="card-img"><img src="p202059629_cover.jpg" alt="Demo Reel 2024" loading="lazy"></span>
+        <span class="card-meta"><span class="num">12</span><span class="card-t">Demo Reel 2024</span><span class="cat">Motion</span></span>
+      </button>
+      <button class="card" data-id="174264243" aria-label="Abrir projeto Allegra &amp; Novalgina — Sanofi">
+        <span class="card-img"><img src="p174264243_cover.jpg" alt="Allegra &amp; Novalgina — Sanofi" loading="lazy"></span>
+        <span class="card-meta"><span class="num">13</span><span class="card-t">Allegra &amp; Novalgina — Sanofi</span><span class="cat">Campanhas</span></span>
+      </button>
+      <button class="card" data-id="179858349" aria-label="Abrir projeto Teatro Macunaíma">
+        <span class="card-img"><img src="p179858349_cover.jpg" alt="Teatro Macunaíma" loading="lazy"></span>
+        <span class="card-meta"><span class="num">14</span><span class="card-t">Teatro Macunaíma</span><span class="cat">Campanhas</span></span>
+      </button>
+      <button class="card" data-id="144490077" aria-label="Abrir projeto Renata — Grupo Selmi">
+        <span class="card-img"><img src="p144490077_cover.jpg" alt="Renata — Grupo Selmi" loading="lazy"></span>
+        <span class="card-meta"><span class="num">15</span><span class="card-t">Renata — Grupo Selmi</span><span class="cat">Campanhas</span></span>
+      </button>
+      <button class="card" data-id="128963063" aria-label="Abrir projeto Modelo Padrão da Física de Partículas">
+        <span class="card-img"><img src="p128963063_cover.jpg" alt="Modelo Padrão da Física de Partículas" loading="lazy"></span>
+        <span class="card-meta"><span class="num">16</span><span class="card-t">Modelo Padrão da Física de Partículas</span><span class="cat">Ciência</span></span>
+      </button>
+  </div>
+</section>
+
+<section class="exp-wrap">
+  <div class="exp">
+    <div>
+      <h2>Experiência</h2>
+      <div class="award"><span class="q">“</span><p>Selo de Qualidade de Conteúdo da Sociedade Astronômica Brasileira.<small>SAB · 2018 · canal de divulgação científica Estrela Negra — e Melhor TCC de Sorocaba 2017</small></p></div>
+    </div>
+    <ul class="jobs"><li><span class="y">2026 – atual</span><span class="r">Designer Sênior</span><span class="c">RD Medicine</span></li><li><span class="y">2025 – 2026</span><span class="r">Designer Sênior</span><span class="c">Udiaço</span></li><li><span class="y">2025</span><span class="r">Diretor de Criação</span><span class="c">Grupo VGV</span></li><li><span class="y">2020 – 2026</span><span class="r">Motion Designer</span><span class="c">F5 Creative Films</span></li><li><span class="y">2024 – 2025</span><span class="r">Motion Designer (freelance)</span><span class="c">PBS Space Time, EUA</span></li><li><span class="y">2023 – 2025</span><span class="r">Designer Pleno</span><span class="c">DUO Studio</span></li><li><span class="y">2023</span><span class="r">Designer Pleno</span><span class="c">Green Park Content · Sanofi</span></li><li><span class="y">2022 – 2023</span><span class="r">Diretor de Arte</span><span class="c">Hagens · Grupo Selmi</span></li><li><span class="y">2018 – 2019</span><span class="r">Diretor de Arte Pleno</span><span class="c">i9 Life · Grupo GCF</span></li><li><span class="y">2017</span><span class="r">Diretor de Arte Júnior</span><span class="c">Artmaker</span></li></ul>
+  </div>
+</section>
+
+<section id="contato" class="dark">
+  <div class="contact">
+    <h2><span>Vamos</span><span class="lav">criar?</span></h2>
+    <div>
+      <div class="rows">
+        <a href="mailto:bruno.kh2@gmail.com"><span>E-mail</span><span>bruno.kh2@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/brunoporciuncula</span></a>
+        <a href="https://www.behance.net/kuragah" target="_blank" rel="noopener"><span>Behance</span><span>behance.net/kuragah</span></a>
+        <div><span>Cidade</span><span>São Paulo, SP</span></div>
+      </div>
+      <div class="cv">
+        <a class="btn" href="curriculo-bruno-porciuncula-pt.pdf" download>Currículo (PT) ↓</a>
+        <a class="btn" href="resume-bruno-porciuncula-en.pdf" download>Resume (EN) ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="dark"><span>© 2026 Bruno Porciúncula</span><span>Portfólio · Design &amp; Motion</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t">
+  <button class="lb-close" id="lb-x">Fechar ✕</button>
+  <div class="lb-in">
+    <div class="lb-info"><span class="cat" id="lb-c"></span><h3 id="lb-t"></h3><p id="lb-f" class="muted"></p><p id="lb-tools" class="muted"></p><a class="btn" id="lb-u" target="_blank" rel="noopener">Ver no Behance ↗</a></div>
+    <div class="lb-imgs" id="lb-i"></div>
+  </div>
+</div>
+<script>
+const D={"258503757": {"t": "Site institucional Residia", "cat": "Web & UI", "f": "Web design, styleframes e sistema visual para o site institucional da Residia.", "tools": "Figma, Photoshop, Illustrator", "imgs": ["p258503757_0.jpg", "p258503757_1.jpg", "p258503757_2.jpg", "p258503757_3.jpg", "p258503757_4.jpg", "p258503757_5.jpg"], "url": "https://www.behance.net/gallery/258503757/Site-institucional-Residia"}, "258919771": {"t": "Estrela Negra", "cat": "Branding & Motion", "f": "Identidade, animação e design de interação para o canal de divulgação científica Estrela Negra.", "tools": "After Effects, Illustrator, Photoshop", "imgs": ["p258919771_0.jpg", "p258919771_1.jpg", "p258919771_2.jpg", "p258919771_3.jpg", "p258919771_4.jpg", "p258919771_5.jpg"], "url": "https://www.behance.net/gallery/258919771/Estela-negra"}, "243915149": {"t": "Dev&Co — Branding", "cat": "Branding", "f": "Nova identidade baseada no arquétipo do Fora da Lei (Outlaw) prestativo.", "tools": "Illustrator, Photoshop", "imgs": ["p243915149_0.jpg", "p243915149_1.jpg", "p243915149_5.jpg"], "url": "https://www.behance.net/gallery/243915149/Dev-Co-Branding"}, "252143627": {"t": "Galpão", "cat": "Branding", "f": "Branding, ilustração e design gráfico para a marca Galpão.", "tools": "Illustrator, Photoshop", "imgs": ["p252143627_0.jpg", "p252143627_1.jpg", "p252143627_2.jpg", "p252143627_3.jpg", "p252143627_4.jpg", "p252143627_5.jpg"], "url": "https://www.behance.net/gallery/252143627/Galpao"}, "240084509": {"t": "Udiaço — identidade", "cat": "Branding", "f": "Estudo de identidade para a Udiaço, aplicado a arquitetura e comunicação de rua.", "tools": "Illustrator, Photoshop", "imgs": ["p240084509_0.jpg", "p240084509_1.jpg", "p240084509_2.jpg", "p240084509_3.jpg", "p240084509_4.jpg", "p240084509_5.jpg"], "url": "https://www.behance.net/gallery/240084509/identidade-alternativa-Udiaco"}, "235438801": {"t": "L'essence", "cat": "Branding", "f": "Direção de arte, design gráfico e logotipo para a marca L'essence.", "tools": "Illustrator, Photoshop", "imgs": ["p235438801_0.jpg", "p235438801_1.jpg", "p235438801_2.jpg", "p235438801_3.jpg", "p235438801_4.jpg", "p235438801_5.jpg"], "url": "https://www.behance.net/gallery/235438801/Lessence"}, "202036527": {"t": "PBS Space Time", "cat": "Motion & Ciência", "f": "Animações que traduzem física e astronomia em linguagem visual para o canal norte-americano PBS Space Time.", "tools": "After Effects, Illustrator", "imgs": ["p202036527_0.jpg", "p202036527_1.jpg", "p202036527_2.jpg", "p202036527_3.jpg", "p202036527_4.jpg"], "url": "https://www.behance.net/gallery/202036527/PBS-SpaceTime"}, "182656139": {"t": "Copag — Baralhos & Games", "cat": "Campanhas", "f": "Comunicação visual e campanhas digitais para a Copag, incluindo a linha Pokémon.", "tools": "Photoshop", "imgs": ["p182656139_0.jpg", "p182656139_1.jpg", "p182656139_2.jpg", "p182656139_3.jpg"], "url": "https://www.behance.net/gallery/182656139/Comunicacao-visual-COPAG-BARALHOS-GAMES"}, "161005071": {"t": "Condomínio Almarias", "cat": "Branding", "f": "Identidade e materiais de lançamento imobiliário.", "tools": "Illustrator, Photoshop", "imgs": ["p161005071_0.jpg", "p161005071_1.jpg", "p161005071_2.jpg", "p161005071_3.jpg", "p161005071_4.jpg"], "url": "https://www.behance.net/gallery/161005071/Condominio-Almarias"}, "100922573": {"t": "Royal Horse — VFX & motion", "cat": "Motion", "f": "VFX e motion design para a campanha Royal Horse.", "tools": "After Effects", "imgs": ["p100922573_0.jpg", "p100922573_1.jpg", "p100922573_2.jpg", "p100922573_3.jpg", "p100922573_4.jpg"], "url": "https://www.behance.net/gallery/100922573/VFX-MOTION-DESIGN-ROYAL-HORSE"}, "204359727": {"t": "Open English — pós-produção", "cat": "Motion & Vídeo", "f": "Pós-produção de comerciais para TV paga: edição, motion e finalização de áudio.", "tools": "After Effects, Premiere, Audition", "imgs": ["p204359727_cover.jpg"], "url": "https://www.behance.net/gallery/204359727/POS-PRODUCAO-OPEN-ENGLISH-(TV-PAGA)"}, "202059629": {"t": "Demo Reel 2024", "cat": "Motion", "f": "Reel de motion design: publicidade, interação e animação 2D.", "tools": "After Effects, Premiere", "imgs": ["p202059629_cover.jpg"], "url": "https://www.behance.net/gallery/202059629/DemoReel-2024"}, "174264243": {"t": "Allegra & Novalgina — Sanofi", "cat": "Campanhas", "f": "Social media animado para marcas Sanofi.", "tools": "After Effects, Photoshop", "imgs": ["p174264243_cover.jpg"], "url": "https://www.behance.net/gallery/174264243/Allegra-e-Novalgina-Social-Media"}, "179858349": {"t": "Teatro Macunaíma", "cat": "Campanhas", "f": "Social media para o Teatro Macunaíma, em São Paulo.", "tools": "Photoshop, Illustrator", "imgs": ["p179858349_cover.jpg"], "url": "https://www.behance.net/gallery/179858349/Social-Teatro-Macunaima-Sao-Paulo"}, "144490077": {"t": "Renata — Grupo Selmi", "cat": "Campanhas", "f": "Direção de arte para a marca Renata, do Grupo Selmi.", "tools": "Photoshop", "imgs": ["p144490077_0.jpg"], "url": "https://www.behance.net/gallery/144490077/Renata"}, "128963063": {"t": "Modelo Padrão da Física de Partículas", "cat": "Ciência", "f": "Infográfico didático sobre as partículas elementares.", "tools": "Illustrator", "imgs": ["p128963063_0.jpg"], "url": "https://www.behance.net/gallery/128963063/MODELO-PADRAO-FISICA-DE-PARTICULAS"}};
+const lb=document.getElementById('lb');let last=null;
+function openP(id){const p=D[id];if(!p)return;
+ document.getElementById('lb-t').textContent=p.t;document.getElementById('lb-c').textContent=p.cat;
+ document.getElementById('lb-f').textContent=p.f;document.getElementById('lb-tools').textContent='Ferramentas: '+p.tools;
+ document.getElementById('lb-u').href=p.url;
+ const box=document.getElementById('lb-i');box.innerHTML='';
+ p.imgs.forEach(s=>{const im=new Image();im.src=s;im.alt=p.t;im.loading='lazy';box.appendChild(im)});
+ lb.classList.add('open');lb.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('lb-x').focus();
+ history.replaceState(null,'','#p'+id)}
+function closeP(){lb.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'','#projetos');if(last)last.focus()}
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>{last=c;openP(c.dataset.id)}));
+document.getElementById('lb-x').addEventListener('click',closeP);
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&lb.classList.contains('open'))closeP()});
+if(location.hash.startsWith('#p'))openP(location.hash.slice(2));
+</script>
+</body>
+</html>
