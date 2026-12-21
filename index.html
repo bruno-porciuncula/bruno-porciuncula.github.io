@@ -391,6 +391,33 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.facts div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.facts div:nth-child(even){padding-left:18px;border-left:1px solid var(--lined)}}
 @media (max-width:760px){.grid{gap:26px 10px}.grid li.gb,.grid li.gs{grid-column:auto}.cap b,.gb .cap b{font-size:17px}}
 @media (max-width:520px){.facts{grid-template-columns:1fr}.facts div,.facts div:nth-child(even){padding-left:0;border-left:0}}
+/* v16: diagramação — cabeçalho em 2 colunas, filtros em pílulas, serviços em linhas, sobre com lead, contato em 2 colunas */
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:20px 48px;align-items:end}
+.ph h2{max-width:none}.svc .ph h2{max-width:14ch}
+.ph p{justify-self:end;padding-bottom:10px}
+.ftr{border:0;padding:0;margin-bottom:clamp(28px,3vw,40px)}
+.fl{gap:8px}
+.fl button{padding:9px 15px;border:1px solid var(--lined);border-radius:999px;font-size:12.5px;transition:color .2s,border-color .2s,background .2s}
+.fl button:hover{border-color:rgba(255,255,255,.38)}
+.fl button.on{background:var(--tx);color:#141517;border-color:var(--tx)}
+.sr{border:1px solid var(--lined);border-radius:999px;padding:6px 16px;min-width:280px}
+.svc .sv{display:block;margin-top:clamp(48px,6vw,84px);border-top:1px solid var(--lined)}
+.svc .sv>li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.15fr) minmax(0,.85fr);gap:0 clamp(20px,3vw,48px);align-items:baseline;padding:clamp(24px,2.6vw,36px) 0;border:0;border-bottom:1px solid var(--lined);transition:padding .4s var(--ease)}
+.svc .sv>li+li{padding-left:0;border-left:0}
+.svc .sv>li:hover{padding-left:16px}
+.svc .sv>li:hover h3{color:var(--lav)}
+.svc .sv h3{margin:0;font-size:clamp(30px,3.2vw,50px);transition:color .3s}
+.svc .sv p{max-width:44ch}
+.svc .sv>li>ul{margin-top:0;justify-content:flex-end}
+.ab .tx p:first-of-type{font-family:var(--serif);font-size:clamp(24px,2.3vw,36px);line-height:1.18;letter-spacing:-.01em;color:#F1F0EC;max-width:22ch;margin-bottom:28px}
+.contact>.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:clamp(32px,5vw,90px);align-items:end}
+.contact>.wrap>.sn,.contact>.wrap>.fo{grid-column:1/-1}
+.contact h2{grid-column:1;grid-row:2;font-size:clamp(52px,6.4vw,100px)}
+.contact .in{grid-column:1;grid-row:3;align-self:start}
+.contact .big{grid-column:2;grid-row:2;margin-top:0;font-size:clamp(26px,3vw,46px);word-break:normal;overflow-wrap:anywhere;justify-self:start}
+.contact .cl{grid-column:2;grid-row:3;margin-top:22px;align-self:start}
+@media (max-width:1000px){.svc .sv>li{grid-template-columns:44px minmax(0,1fr);row-gap:12px;border-top:0}.svc .sv>li>h3,.svc .sv>li>p,.svc .sv>li>ul{grid-column:2}.svc .sv>li>ul{justify-content:flex-start}.svc .sv>li:hover{padding-left:0}}
+@media (max-width:900px){.ph{grid-template-columns:1fr}.ph p{justify-self:start;padding-bottom:0}.contact>.wrap{grid-template-columns:1fr}.contact h2,.contact .in,.contact .big,.contact .cl{grid-column:1;grid-row:auto}.contact .big{margin-top:36px}.sr{min-width:0;width:100%}}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.stm .w{opacity:1}#pl,#cur{display:none}}
 </style>
