@@ -418,6 +418,39 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 .contact .cl{grid-column:2;grid-row:3;margin-top:22px;align-self:start}
 @media (max-width:1000px){.svc .sv>li{grid-template-columns:44px minmax(0,1fr);row-gap:12px;border-top:0}.svc .sv>li>h3,.svc .sv>li>p,.svc .sv>li>ul{grid-column:2}.svc .sv>li>ul{justify-content:flex-start}.svc .sv>li:hover{padding-left:0}}
 @media (max-width:900px){.ph{grid-template-columns:1fr}.ph p{justify-self:start;padding-bottom:0}.contact>.wrap{grid-template-columns:1fr}.contact h2,.contact .in,.contact .big,.contact .cl{grid-column:1;grid-row:auto}.contact .big{margin-top:36px}.sr{min-width:0;width:100%}}
+/* v17: destaques empilhados, faixa de capas, arquivo em 4 colunas */
+.hero{min-height:88vh;min-height:88svh}
+.reel{overflow:hidden;background:#141517;padding:0 0 clamp(30px,3.4vw,52px)}
+.rl{gap:clamp(10px,1.1vw,16px)}
+.rl img{width:clamp(150px,15.5vw,240px);aspect-ratio:1;object-fit:cover;border-radius:12px;background:#222328;flex:none}
+.ftd{padding:var(--sec) 0 calc(var(--sec) - 44px);background:radial-gradient(60% 40% at 85% 0%,rgba(169,140,255,.09),transparent 70%),var(--lt)}
+.ftl{list-style:none}
+.ftc{position:sticky;top:calc(78px + var(--i)*14px);margin-bottom:44px}
+.ftc-a{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,3vw,52px);padding:clamp(16px,1.8vw,28px);border-radius:26px;background:#1D1E23;border:1px solid rgba(255,255,255,.1);box-shadow:0 -20px 60px rgba(0,0,0,.38);min-height:clamp(380px,60vh,580px);transition:border-color .3s}
+.ftc-a:hover{border-color:rgba(169,140,255,.55)}
+.ftx{display:flex;flex-direction:column;padding:clamp(6px,1vw,18px) 0 clamp(6px,1vw,18px) clamp(6px,1vw,18px)}
+.fn{font-family:var(--serif);font-size:clamp(46px,4.8vw,76px);line-height:.85;color:var(--lav)}
+.fn i{font-style:normal;font-family:Inter,sans-serif;font-size:13px;letter-spacing:.08em;color:var(--mut);margin-left:10px;vertical-align:.25em}
+.fk{margin-top:auto;padding-top:28px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);font-weight:500}
+.ftx h3{font-size:clamp(32px,3.5vw,56px);line-height:1;margin:12px 0 14px;color:#F1F0EC}
+.fd{font-size:15px;line-height:1.6;color:#B4B3BB;max-width:40ch}
+.ftx ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;font-size:12px;color:rgba(238,237,233,.82)}
+.ftx ul li{padding:5px 11px;border:1px solid var(--lined);border-radius:999px}
+.fb{align-self:flex-start;margin-top:26px;display:inline-flex;gap:12px;align-items:center;padding:14px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.fb i{font-style:normal;letter-spacing:0;font-size:15px;transition:transform .35s var(--ease)}
+.ftc-a:hover .fb{background:var(--lav);border-color:var(--lav);color:#141517}
+.ftc-a:hover .fb i{transform:translateX(4px)}
+.fim{position:relative;border-radius:16px;overflow:hidden;background:#111214;min-height:280px}
+.fim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.ftc-a:hover .fim img{transform:scale(1.04)}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid .fr,.gb .fr{aspect-ratio:1;border-radius:12px}
+.cap{border-top:0;padding-top:0}
+.cap b,.gb .cap b{font-size:clamp(18px,1.4vw,22px)}
+.fr{border-radius:12px}
+.cb-row .cb-m,.cb-row .cb-vid{border-radius:8px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.ftc{position:static;margin-bottom:22px}.ftc-a{grid-template-columns:1fr;min-height:0;border-radius:20px;box-shadow:none}.fim{order:-1;aspect-ratio:16/10;min-height:0}.fk{margin-top:18px;padding-top:0}.ftx{padding:4px 6px 10px}.hero{min-height:100svh}}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.stm .w{opacity:1}#pl,#cur{display:none}}
 </style>
@@ -426,14 +459,14 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 <div id="pl" aria-hidden="true"><span class="a">bp<i>*</i></span><b>0</b></div>
 <div id="pg" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div>
-<div class="fx"><a class="h" href="#projetos">Projetos</a><a class="h" href="#sobre">Sobre</a><a class="h" href="#contato">Contato</a><a class="c" href="curriculo.html">Currículo →</a></div>
+<div class="fx"><a class="h" href="#destaques">Projetos</a><a class="h" href="#sobre">Sobre</a><a class="h" href="#contato">Contato</a><a class="c" href="curriculo.html">Currículo →</a></div>
 <main>
 <section class="hero" id="inicio">
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap" style="width:100%">
     <header class="top">
       <a class="mono" href="#inicio" aria-label="Bruno Porciúncula, início">bp<i>*</i></a><span class="st"><i></i>Disponível para novos projetos · São Paulo</span>
-      <nav class="nav" aria-label="Seções"><a class="hm" href="#projetos">Projetos</a><a class="hm" href="#servicos">Serviços</a><a class="hm" href="#sobre">Sobre</a><a class="ct" href="#contato">Contato</a><a class="cv" href="curriculo.html">Currículo</a></nav>
+      <nav class="nav" aria-label="Seções"><a class="hm" href="#destaques">Projetos</a><a class="hm" href="#servicos">Serviços</a><a class="hm" href="#sobre">Sobre</a><a class="ct" href="#contato">Contato</a><a class="cv" href="curriculo.html">Currículo</a></nav>
     </header>
   </div>
   <div class="wrap hb">
@@ -441,21 +474,21 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   </div>
   <div class="wrap hf">
     <p><b>Designer sênior, motion designer e diretor de arte.</b>Crio identidades visuais, sites e peças animadas para marcas como Sanofi, Copag, PBS e RD Medicine.</p>
-    <div class="cta"><a class="btn pri" href="curriculo.html">Ver currículo <i>→</i></a><a class="btn" href="#projetos">Ver projetos <i>↓</i></a></div>
+    <div class="cta"><a class="btn pri" href="curriculo.html">Ver currículo <i>→</i></a><a class="btn" href="#destaques">Ver projetos <i>↓</i></a></div>
   </div>
 </section>
+
+<section class="reel" aria-hidden="true"><div class="smq-l rl" data-d="1"><img src="q100922573.jpg" alt="" loading="lazy" decoding="async"><img src="q161005071.jpg" alt="" loading="lazy" decoding="async"><img src="q258503757.jpg" alt="" loading="lazy" decoding="async"><img src="q243915149.jpg" alt="" loading="lazy" decoding="async"><img src="q204359727.jpg" alt="" loading="lazy" decoding="async"><img src="q202059629.jpg" alt="" loading="lazy" decoding="async"><img src="q258919771.jpg" alt="" loading="lazy" decoding="async"><img src="q252143627.jpg" alt="" loading="lazy" decoding="async"><img src="q103216549.jpg" alt="" loading="lazy" decoding="async"><img src="q202036527.jpg" alt="" loading="lazy" decoding="async"><img src="q235438801.jpg" alt="" loading="lazy" decoding="async"><img src="q109330733.jpg" alt="" loading="lazy" decoding="async"><img src="q182656139.jpg" alt="" loading="lazy" decoding="async"><img src="q246301053.jpg" alt="" loading="lazy" decoding="async"><img src="q100922573.jpg" alt="" loading="lazy" decoding="async"><img src="q161005071.jpg" alt="" loading="lazy" decoding="async"><img src="q258503757.jpg" alt="" loading="lazy" decoding="async"><img src="q243915149.jpg" alt="" loading="lazy" decoding="async"><img src="q204359727.jpg" alt="" loading="lazy" decoding="async"><img src="q202059629.jpg" alt="" loading="lazy" decoding="async"><img src="q258919771.jpg" alt="" loading="lazy" decoding="async"><img src="q252143627.jpg" alt="" loading="lazy" decoding="async"><img src="q103216549.jpg" alt="" loading="lazy" decoding="async"><img src="q202036527.jpg" alt="" loading="lazy" decoding="async"><img src="q235438801.jpg" alt="" loading="lazy" decoding="async"><img src="q109330733.jpg" alt="" loading="lazy" decoding="async"><img src="q182656139.jpg" alt="" loading="lazy" decoding="async"><img src="q246301053.jpg" alt="" loading="lazy" decoding="async"></div></section>
 
 <section class="cli" aria-label="Marcas atendidas">
   <div class="wrap"><p class="ey">Marcas com as quais trabalhei</p></div>
   <div class="mq"><div class="mq-in"><ul><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul><ul aria-hidden="true"><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul></div></div>
 </section>
 
-<section class="proj" id="projetos">
+<section class="ftd" id="destaques">
   <div class="wrap">
-    <div class="ph"><div><div class="sn"><b>01</b><span>Trabalho</span></div><h2>Projetos selecionados<sup>(87)</sup></h2></div><p>87 projetos de 2015 a 2026. Filtre por disciplina ou busque por cliente, ano ou ferramenta.</p></div>
-    <div class="ftr"><div class="fl" role="group" aria-label="Filtrar por disciplina"><button class="on" data-d="">Tudo <sup>87</sup></button><button data-d="branding">Branding &amp; Identidade <sup>27</sup></button><button data-d="web">Web &amp; UI <sup>4</sup></button><button data-d="motion">Motion &amp; Vídeo <sup>24</sup></button><button data-d="social">Social &amp; Campanhas <sup>16</sup></button><button data-d="editorial">Editorial &amp; Apresentações <sup>6</sup></button><button data-d="ilustra">Ilustração &amp; 3D <sup>10</sup></button></div><label class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar cliente, ano, ferramenta" aria-label="Buscar projetos"></label></div>
-    <ul class="grid" id="tb" aria-live="polite"></ul>
-    <div class="legend"><span id="cnt"></span><button id="more"></button></div>
+    <div class="ph"><div><div class="sn"><b>01</b><span>Destaques</span></div><h2>Projetos em destaque</h2></div><p>Seis trabalhos que resumem o que faço: marca, site, motion e direção de arte. O arquivo completo vem logo depois.</p></div>
+    <ol class="ftl"><li class="ftc" style="--i:0"><a class="ftc-a" href="#p258503757" data-open="258503757" aria-label="Abrir projeto Site institucional Residia"><div class="ftx"><span class="fn">01<i>/ 06</i></span><p class="fk">Web &amp; UI · 2026</p><h3>Site institucional Residia</h3><p class="fd">Web design, styleframes e sistema visual para o site institucional da Residia.</p><ul><li>Web design</li><li>Sistema visual</li><li>Styleframes</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/2aa5c6258503757.6af8be0cbe096.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></div></a></li><li class="ftc" style="--i:1"><a class="ftc-a" href="#p243915149" data-open="243915149" aria-label="Abrir projeto Dev&amp;Co"><div class="ftx"><span class="fn">02<i>/ 06</i></span><p class="fk">Branding &amp; Identidade · 2026</p><h3>Dev&amp;Co</h3><p class="fd">Nova identidade baseada no arquétipo do Fora da Lei (Outlaw) prestativo.</p><ul><li>Estratégia de marca</li><li>Identidade visual</li><li>Arquitetura de submarcas</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/5d498e243915149.69a74886c86c4.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:2"><a class="ftc-a" href="#p202036527" data-open="202036527" aria-label="Abrir projeto PBS Space Time"><div class="ftx"><span class="fn">03<i>/ 06</i></span><p class="fk">Motion &amp; Vídeo · 2024</p><h3>PBS Space Time</h3><p class="fd">Animações que traduzem física e astronomia em linguagem visual para o canal norte-americano PBS Space Time.</p><ul><li>Motion design</li><li>Diagramas animados</li><li>Gráficos de fórmulas</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/a9a025202036527.66c8b1be92d32.gif" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:3"><a class="ftc-a" href="#p258919771" data-open="258919771" aria-label="Abrir projeto Estrela Negra — identidade e vídeos"><div class="ftx"><span class="fn">04<i>/ 06</i></span><p class="fk">Motion &amp; Vídeo · 2026</p><h3>Estrela Negra — identidade e vídeos</h3><p class="fd">Identidade, animação e design de interação para o canal de divulgação científica Estrela Negra.</p><ul><li>Identidade visual</li><li>Posts e carrosséis</li><li>Vinhetas e animação</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b95880258919771.6b048825d0753.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:4"><a class="ftc-a" href="#p161005071" data-open="161005071" aria-label="Abrir projeto Condomínio Almarias — lançamento"><div class="ftx"><span class="fn">05<i>/ 06</i></span><p class="fk">Editorial &amp; Apresentações · 2023</p><h3>Condomínio Almarias — lançamento</h3><p class="fd">Identidade e materiais de lançamento imobiliário.</p><ul><li>Logotipo</li><li>Identidade</li><li>Materiais de venda</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/590482161005071.645d0e167e56c.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:5"><a class="ftc-a" href="#p235438801" data-open="235438801" aria-label="Abrir projeto L&#x27;essence"><div class="ftx"><span class="fn">06<i>/ 06</i></span><p class="fk">Branding &amp; Identidade · 2026</p><h3>L&#x27;essence</h3><p class="fd">Direção de arte, design gráfico e logotipo para a marca L&#x27;essence.</p><ul><li>Logotipo</li><li>Direção de arte</li><li>Embalagem</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/9c6328235438801.69aee6a65defb.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li></ol>
   </div>
 </section>
 
@@ -464,13 +497,22 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   <div class="smq-l b" data-d="-1"><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span></div>
 </section>
 
+<section class="proj" id="projetos">
+  <div class="wrap">
+    <div class="ph"><div><div class="sn"><b>02</b><span>Arquivo</span></div><h2>Todos os projetos<sup>(87)</sup></h2></div><p>87 projetos de 2015 a 2026. Filtre por disciplina ou busque por cliente, ano ou ferramenta.</p></div>
+    <div class="ftr"><div class="fl" role="group" aria-label="Filtrar por disciplina"><button class="on" data-d="">Tudo <sup>87</sup></button><button data-d="branding">Branding &amp; Identidade <sup>27</sup></button><button data-d="web">Web &amp; UI <sup>4</sup></button><button data-d="motion">Motion &amp; Vídeo <sup>24</sup></button><button data-d="social">Social &amp; Campanhas <sup>16</sup></button><button data-d="editorial">Editorial &amp; Apresentações <sup>6</sup></button><button data-d="ilustra">Ilustração &amp; 3D <sup>10</sup></button></div><label class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar cliente, ano, ferramenta" aria-label="Buscar projetos"></label></div>
+    <ul class="grid" id="tb" aria-live="polite"></ul>
+    <div class="legend"><span id="cnt"></span><button id="more"></button></div>
+  </div>
+</section>
+
 <section class="stm" aria-label="Manifesto">
   <div class="wrap"><p>Design que <em>explica</em>, movimento que <em>prende</em>, marcas que <em>ficam</em> na memória. Há 11 anos transformo ideias difíceis em imagens <em>simples</em>.</p></div>
 </section>
 
 <section class="svc" id="servicos">
   <div class="wrap">
-    <div class="ph"><div><div class="sn"><b>02</b><span>O que faço</span></div><h2>Da ideia à marca em movimento</h2></div><p>Quatro frentes que costumo entregar juntas, do conceito à peça final animada.</p></div>
+    <div class="ph"><div><div class="sn"><b>03</b><span>O que faço</span></div><h2>Da ideia à marca em movimento</h2></div><p>Quatro frentes que costumo entregar juntas, do conceito à peça final animada.</p></div>
     <div class="nums">
       <div data-r><b>11<em>+</em></b><span>anos criando para marcas e agências</span></div>
       <div data-r><b>87</b><span>projetos publicados de 2015 a 2026</span></div>
@@ -487,7 +529,7 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 
 <section class="about" id="sobre">
   <div class="wrap abh">
-    <div class="ph"><div><div class="sn"><b>03</b><span>Sobre</span></div><h2>Sobre mim</h2></div><p><span class="tag"><i></i>Para recrutadores</span>O essencial em 30 segundos, com currículo em português e inglês logo abaixo.</p></div>
+    <div class="ph"><div><div class="sn"><b>04</b><span>Sobre</span></div><h2>Sobre mim</h2></div><p><span class="tag"><i></i>Para recrutadores</span>O essencial em 30 segundos, com currículo em português e inglês logo abaixo.</p></div>
     <dl class="facts" data-r>
       <div><dt>Cargo</dt><dd>Designer Sênior<small>Motion designer e diretor de arte</small></dd></div>
       <div><dt>Experiência</dt><dd>11+ anos<small>Agências, estúdios, produtoras e in-house</small></dd></div>
@@ -515,7 +557,7 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 <section class="contact" id="contato">
   <div class="smq" aria-hidden="true"><div class="smq-l a" data-d="1"><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span></div></div>
   <div class="wrap">
-    <div class="sn"><b>04</b><span>Contato</span></div>
+    <div class="sn"><b>05</b><span>Contato</span></div>
     <h2>Vamos conversar?</h2>
     <p class="in">Tem um projeto, uma vaga ou uma ideia? Respondo rápido por e-mail ou LinkedIn.</p>
     <a class="big" href="mailto:bruno.kh2@gmail.com">bruno.kh2@gmail.com</a>
@@ -691,7 +733,7 @@ const tb=$('#tb');if(tb)new MutationObserver(ask).observe(tb,{childList:true});
 /* cursor e brilho do hero */
 if(FINE&&!RM){const cur=$('#cur'),glow=$('.hero .glow');let mx=innerWidth*.7,my=innerHeight*.3,cx=mx,cy=my,gx=mx,gy=my,seen=false;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!seen){seen=true;cx=mx;cy=my;cur&&cur.classList.add('on')}
-  const t=e.target.closest&&e.target.closest('a,button,[data-open]');if(cur){const pj=!!(t&&t.classList.contains('pc'));cur.classList.toggle('pj',pj);cur.classList.toggle('lk',!!t&&!pj);cur.textContent=pj?'Ver':''}},{passive:true});
+  const t=e.target.closest&&e.target.closest('a,button,[data-open]');if(cur){const pj=!!(t&&t.matches('.pc,.ftc-a'));cur.classList.toggle('pj',pj);cur.classList.toggle('lk',!!t&&!pj);cur.textContent=pj?'Ver':''}},{passive:true});
  document.addEventListener('mouseleave',()=>cur&&cur.classList.remove('on'));document.addEventListener('mouseenter',()=>seen&&cur&&cur.classList.add('on'));
  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;gx+=(mx-gx)*.06;gy+=(my-gy)*.06;if(cur)cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';if(glow&&scrollY<innerHeight)glow.style.transform='translate3d('+gx+'px,'+(gy+scrollY)+'px,0)';requestAnimationFrame(loop)})();
  $$('.btn.pri').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')})}
