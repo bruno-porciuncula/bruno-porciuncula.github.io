@@ -356,6 +356,41 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 .contact .smq{background:none;padding:0 0 clamp(40px,5vw,70px)}
 @media (max-width:900px){.rec dl{grid-template-columns:1fr 1fr}.rec dl div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.rec dl div:nth-child(even){padding-left:18px;border-left:1px solid var(--lined)}}
 @media (max-width:760px){.fx a.h{display:none}.fx{top:10px}.cta{width:100%}.cta .btn{flex:1;justify-content:center;padding:16px 14px}.hf{flex-direction:column;align-items:flex-start}.rec dl{grid-template-columns:1fr}.rec dl div,.rec dl div:nth-child(even){padding-left:0;border-left:0}.rec .cta .btn{flex:1 1 40%}#pl{align-items:flex-end}}
+/* v15: organização — mesma ordem, mesmo cabeçalho e mesma grade em tudo */
+:root{--sec:clamp(84px,9vw,136px)}
+.proj,.svc,.about{padding:var(--sec) 0}
+.ph{margin-bottom:clamp(32px,3.6vw,52px);align-items:flex-end}
+.ph h2,.svc h2,.ab h2{font-size:clamp(46px,5.6vw,84px);max-width:13ch}
+.ph p{font-size:14px;line-height:1.6;max-width:36ch;color:var(--mut)}
+.cli{border-top:0;border-bottom:1px solid var(--lined);padding:30px 0 34px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,3.6vw,52px) clamp(14px,1.6vw,24px)}
+.grid li.gb,.grid li.gs{grid-column:auto}
+.grid .fr,.gb .fr{aspect-ratio:4/3}
+.cap b,.gb .cap b{font-size:clamp(20px,1.55vw,24px)}
+.cap{flex-direction:column;gap:6px}.cap .m{text-align:left}
+.legend button{border-color:rgba(255,255,255,.25)}
+.smq{padding:clamp(34px,4.6vw,70px) 0;border-top:1px solid var(--lined);border-bottom:1px solid var(--lined)}
+.smq-l.a{font-size:clamp(46px,7.2vw,118px)}
+.smq-l.b{font-size:clamp(40px,6.2vw,102px)}
+.contact .smq{border:0}
+.stm{padding:var(--sec) 0}
+.stm p{font-size:clamp(28px,4.3vw,70px);max-width:1040px;line-height:1}
+.svc{background:#141517;border-top:1px solid var(--lined)}
+.svc .nums{margin-top:0}
+.about{border-top:1px solid var(--lined)}
+.abh .tag{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--lav);margin-bottom:10px}
+.abh .tag i{width:7px;height:7px;border-radius:50%;background:#7CE0A3;box-shadow:0 0 0 4px rgba(124,224,163,.15);animation:pulse 2.4s ease-in-out infinite}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--lined);margin-bottom:clamp(48px,6vw,88px)}
+.facts div{padding:22px 22px 24px 0;border-bottom:1px solid var(--lined)}
+.facts div:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--lined)}
+.facts dt{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+.facts dd{font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.15;color:#F1F0EC}
+.facts dd small{display:block;margin-top:6px;font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:var(--mut)}
+.ab .lk a.p{background:var(--lav);border-color:var(--lav);color:#141517;font-weight:700}
+.ab .lk a.p:hover{background:#C2ADFF;border-color:#C2ADFF;color:#141517}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.facts div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.facts div:nth-child(even){padding-left:18px;border-left:1px solid var(--lined)}}
+@media (max-width:760px){.grid{gap:26px 10px}.grid li.gb,.grid li.gs{grid-column:auto}.cap b,.gb .cap b{font-size:17px}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.facts div,.facts div:nth-child(even){padding-left:0;border-left:0}}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.stm .w{opacity:1}#pl,#cur{display:none}}
 </style>
@@ -383,35 +418,9 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   </div>
 </section>
 
-<section class="smq" aria-hidden="true">
-  <div class="smq-l a" data-d="1"><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span></div>
-  <div class="smq-l b" data-d="-1"><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span></div>
-</section>
-
 <section class="cli" aria-label="Marcas atendidas">
   <div class="wrap"><p class="ey">Marcas com as quais trabalhei</p></div>
   <div class="mq"><div class="mq-in"><ul><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul><ul aria-hidden="true"><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul></div></div>
-</section>
-
-<section class="stm" aria-label="Manifesto">
-  <div class="wrap"><p>Design que <em>explica</em>, movimento que <em>prende</em>, marcas que <em>ficam</em> na memória. Há 11 anos transformo ideias difíceis em imagens <em>simples</em>.</p></div>
-</section>
-
-<section class="rec" id="resumo" aria-label="Resumo para recrutadores">
-  <div class="wrap"><div class="rec-in" data-r>
-    <div class="rec-h">
-      <div><span class="tag"><i></i>Para recrutadores · em 30 segundos</span><h2>Designer sênior que também anima e dirige</h2></div>
-      <div class="cta"><a class="btn pri" href="curriculo-bruno-porciuncula-pt.pdf" download>Currículo PT <i>↓</i></a><a class="btn" href="resume-bruno-porciuncula-en.pdf" download>Resume EN <i>↓</i></a><a class="btn" href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a></div>
-    </div>
-    <dl>
-      <div><dt>Cargo</dt><dd>Designer Sênior<small>Motion designer e diretor de arte</small></dd></div>
-      <div><dt>Experiência</dt><dd>11+ anos<small>Agências, estúdios, produtoras e in-house</small></dd></div>
-      <div><dt>Hoje</dt><dd>RD Medicine<small>Designer Sênior, desde 2026</small></dd></div>
-      <div><dt>Base</dt><dd>São Paulo, Brasil<small>Disponível para novos projetos</small></dd></div>
-      <div><dt>Idiomas</dt><dd>Português e inglês<small>Português nativo, inglês avançado</small></dd></div>
-      <div><dt>Ferramentas</dt><dd>After Effects, Figma, Illustrator, Photoshop<small>IA generativa e automação no processo</small></dd></div>
-    </dl>
-  </div></div>
 </section>
 
 <section class="proj" id="projetos">
@@ -423,10 +432,18 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   </div>
 </section>
 
+<section class="smq" aria-hidden="true">
+  <div class="smq-l a" data-d="1"><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span><span>Identidade visual<i>✳</i></span><span>Motion design<i>✳</i></span><span>Sites<i>✳</i></span><span>Direção de arte<i>✳</i></span></div>
+  <div class="smq-l b" data-d="-1"><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span></div>
+</section>
+
+<section class="stm" aria-label="Manifesto">
+  <div class="wrap"><p>Design que <em>explica</em>, movimento que <em>prende</em>, marcas que <em>ficam</em> na memória. Há 11 anos transformo ideias difíceis em imagens <em>simples</em>.</p></div>
+</section>
+
 <section class="svc" id="servicos">
   <div class="wrap">
-    <div class="sn"><b>02</b><span>O que faço</span></div>
-    <h2>Da ideia à marca em movimento</h2>
+    <div class="ph"><div><div class="sn"><b>02</b><span>O que faço</span></div><h2>Da ideia à marca em movimento</h2></div><p>Quatro frentes que costumo entregar juntas, do conceito à peça final animada.</p></div>
     <div class="nums">
       <div data-r><b>11<em>+</em></b><span>anos criando para marcas e agências</span></div>
       <div data-r><b>87</b><span>projetos publicados de 2015 a 2026</span></div>
@@ -442,14 +459,23 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 </section>
 
 <section class="about" id="sobre">
+  <div class="wrap abh">
+    <div class="ph"><div><div class="sn"><b>03</b><span>Sobre</span></div><h2>Sobre mim</h2></div><p><span class="tag"><i></i>Para recrutadores</span>O essencial em 30 segundos, com currículo em português e inglês logo abaixo.</p></div>
+    <dl class="facts" data-r>
+      <div><dt>Cargo</dt><dd>Designer Sênior<small>Motion designer e diretor de arte</small></dd></div>
+      <div><dt>Experiência</dt><dd>11+ anos<small>Agências, estúdios, produtoras e in-house</small></dd></div>
+      <div><dt>Hoje</dt><dd>RD Medicine<small>Designer Sênior, desde 2026</small></dd></div>
+      <div><dt>Base</dt><dd>São Paulo, Brasil<small>Disponível para novos projetos</small></dd></div>
+      <div><dt>Idiomas</dt><dd>Português e inglês<small>Português nativo, inglês avançado</small></dd></div>
+      <div><dt>Ferramentas</dt><dd>After Effects, Figma, Illustrator, Photoshop<small>IA generativa e automação no processo</small></dd></div>
+    </dl>
+  </div>
   <div class="wrap ab">
     <div class="tx" data-r>
-      <div class="sn"><b>03</b><span>Sobre</span></div>
-      <h2>Sobre mim</h2>
       <p>Venho da publicidade e cursei licenciatura em Física. Dessa mistura saiu um jeito de trabalhar: entender bem o problema, organizar a informação e só então desenhar.</p>
       <p>Hoje sou Designer Sênior na RD Medicine. Antes passei por agências, estúdios e produtoras, e fiz motion design como freelancer para o canal PBS Space Time, nos Estados Unidos. Também criei e apresento o Estrela Negra, canal de divulgação científica.</p>
       <p>Uso IA generativa e automação para testar caminhos mais rápido, sem abrir mão da direção de arte. Português nativo, inglês avançado.</p>
-      <div class="lk"><a href="curriculo-bruno-porciuncula-pt.pdf" download>Currículo PT ↓</a><a href="resume-bruno-porciuncula-en.pdf" download>Resume EN ↓</a></div>
+      <div class="lk"><a class="p" href="curriculo-bruno-porciuncula-pt.pdf" download>Currículo PT ↓</a><a href="resume-bruno-porciuncula-en.pdf" download>Resume EN ↓</a><a href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
     <div data-r>
       <div class="tl-h"><span class="ey">Trajetória</span><a href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
@@ -514,7 +540,7 @@ let cur=D;
 function render(){
  let r=D.filter(x=>(!st.d||x.d===st.d)&&(!st.q||norm(x.t+' '+x.cl+' '+DISC[x.d]+' '+SET[x.s]+' '+x.tools+' '+x.y).includes(norm(st.q))));
  r=[...r].sort((a,b)=>a.o-b.o);cur=r;
- const vis=st.all||st.q?r:r.slice(0,st.d?20:15);
+ const vis=st.all||st.q?r:r.slice(0,12);
  $('#tb').innerHTML=r.length?vis.map((x,k)=>'<li class="'+(k%5<2?'gb':'gs')+'"><a class="pc" href="#p'+x.id+'" data-open="'+x.id+'" aria-label="Abrir projeto '+x.t.replace(/"/g,'')+'"><span class="fr"><img src="'+x.c+'" alt="" loading="lazy" decoding="async"><span class="ar">↗</span></span><span class="cap"><b>'+x.t+'</b><span class="m">'+DISC[x.d]+' · '+x.y+'</span></span></a></li>').join(''):'<li class="empty">Nada encontrado com esse filtro.</li>';
  $('#cnt').textContent=r.length+(r.length===1?' projeto':' projetos');
  $('#more').hidden=vis.length===r.length;$('#more').textContent='Ver todos os '+r.length+' projetos';
