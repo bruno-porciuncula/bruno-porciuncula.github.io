@@ -451,6 +451,38 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 .cb-row .cb-m,.cb-row .cb-vid{border-radius:8px}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.ftc{position:static;margin-bottom:22px}.ftc-a{grid-template-columns:1fr;min-height:0;border-radius:20px;box-shadow:none}.fim{order:-1;aspect-ratio:16/10;min-height:0}.fk{margin-top:18px;padding-top:0}.ftx{padding:4px 6px 10px}.hero{min-height:100svh}}
+/* v18: destaques em galeria horizontal presa à rolagem */
+.hz{position:relative;background:radial-gradient(60% 50% at 88% 10%,rgba(169,140,255,.10),transparent 70%),var(--lt)}
+.hz-pin{padding:var(--sec) 0}
+.hz.pinned .hz-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,104px) 0 clamp(18px,4vh,44px)}
+.hz-h{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;width:100%;margin-bottom:clamp(20px,4vh,44px)}
+.hz-h h2{font-size:clamp(40px,4.8vw,76px)}
+.hz-ct{text-align:right;flex:none}
+.hz-ct p{font-family:var(--serif);line-height:.85}
+.hz-ct b{font-weight:400;font-size:clamp(44px,4.6vw,72px);color:var(--lav)}
+.hz-ct p i{font-style:normal;font-family:Inter,sans-serif;font-size:13px;letter-spacing:.08em;color:var(--mut);margin-left:10px}
+.hz-bar{display:block;width:180px;height:2px;margin:14px 0 10px auto;background:var(--lined);overflow:hidden}
+.hz-bar i{display:block;height:100%;background:var(--lav);transform-origin:0 50%;transform:scaleX(0)}
+.hz-ct small{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)}
+.hz-t{list-style:none;display:flex;gap:clamp(16px,2vw,30px);width:max-content;padding:0 max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));will-change:transform}
+.hz-c{flex:none;width:min(50vh,560px)}
+.hz-c a{display:block}
+.hz-im{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#222328}
+.hz-im img{width:100%;height:100%;object-fit:cover;transform:translateX(var(--px,0)) scale(1.13);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.hz-a:hover .hz-im img{transform:translateX(var(--px,0)) scale(1.19)}
+.hz-no{position:absolute;left:16px;top:16px;padding:7px 12px;border-radius:999px;background:rgba(20,21,23,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:11px;letter-spacing:.12em;font-weight:500;color:#EEEDE9}
+.hz-go{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--lav);color:#141517;font-size:18px;transform:scale(0) rotate(-45deg);transition:transform .45s var(--ease)}
+.hz-c a:hover .hz-go{transform:none}
+.hz-cap{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.hz-cap b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.1vw,32px);line-height:1.08;color:#F1F0EC;transition:color .25s}
+.hz-c a:hover .hz-cap b{color:var(--lav)}
+.hz-cap>span{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.hz-all .hz-im{background:none;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.hz-all a:hover .hz-im{background:rgba(169,140,255,.10);border-color:rgba(169,140,255,.6)}
+.hz-all .hz-go{transform:none}
+.hz-tx{font-family:var(--serif);font-size:clamp(30px,3.4vh + 1vw,52px);line-height:1;text-align:center;color:#F1F0EC}
+.hz-tx i{display:block;font-style:normal;font-size:2.4em;line-height:.9;color:var(--lav);margin-bottom:.12em}
+@media (max-width:900px){.hz-h{flex-direction:column;align-items:flex-start;gap:0}.hz-ct{display:none}.hz-t{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 12px;gap:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hz-t::-webkit-scrollbar{display:none}.hz-c{width:76vw;scroll-snap-align:center}.hz-im img{transform:none}.hz-cap{flex-direction:column;gap:6px}}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.stm .w{opacity:1}#pl,#cur{display:none}}
 </style>
@@ -485,10 +517,13 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   <div class="mq"><div class="mq-in"><ul><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul><ul aria-hidden="true"><li><img src="logo-w-rdmedicine.png" alt="RD Medicine" style="--h:0.8"></li><li><img src="logo-w-sanofi.png" alt="Sanofi" style="--h:0.95"></li><li><img src="logo-w-porsche.png" alt="Porsche" style="--h:0.5"></li><li><img src="logo-w-pbs.png" alt="PBS" style="--h:1.05"></li><li><img src="logo-w-copag.png" alt="Copag" style="--h:1.3"></li><li><img src="logo-w-pokemon.png" alt="Pokémon" style="--h:1.25"></li><li><img src="logo-w-openenglish.png" alt="Open English" style="--h:1.05"></li><li><img src="logo-w-tresemme.png" alt="TRESemmé" style="--h:0.8"></li><li><img src="logo-w-udiaco.png" alt="Udiaço" style="--h:1.25"></li><li><img src="logo-w-gwm.png" alt="GWM" style="--h:0.75"></li><li><img src="logo-w-jeep.png" alt="Jeep" style="--h:1.1"></li></ul></div></div>
 </section>
 
-<section class="ftd" id="destaques">
-  <div class="wrap">
-    <div class="ph"><div><div class="sn"><b>01</b><span>Destaques</span></div><h2>Projetos em destaque</h2></div><p>Seis trabalhos que resumem o que faço: marca, site, motion e direção de arte. O arquivo completo vem logo depois.</p></div>
-    <ol class="ftl"><li class="ftc" style="--i:0"><a class="ftc-a" href="#p258503757" data-open="258503757" aria-label="Abrir projeto Site institucional Residia"><div class="ftx"><span class="fn">01<i>/ 06</i></span><p class="fk">Web &amp; UI · 2026</p><h3>Site institucional Residia</h3><p class="fd">Web design, styleframes e sistema visual para o site institucional da Residia.</p><ul><li>Web design</li><li>Sistema visual</li><li>Styleframes</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/2aa5c6258503757.6af8be0cbe096.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 62%"></div></a></li><li class="ftc" style="--i:1"><a class="ftc-a" href="#p243915149" data-open="243915149" aria-label="Abrir projeto Dev&amp;Co"><div class="ftx"><span class="fn">02<i>/ 06</i></span><p class="fk">Branding &amp; Identidade · 2026</p><h3>Dev&amp;Co</h3><p class="fd">Nova identidade baseada no arquétipo do Fora da Lei (Outlaw) prestativo.</p><ul><li>Estratégia de marca</li><li>Identidade visual</li><li>Arquitetura de submarcas</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/5d498e243915149.69a74886c86c4.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:2"><a class="ftc-a" href="#p202036527" data-open="202036527" aria-label="Abrir projeto PBS Space Time"><div class="ftx"><span class="fn">03<i>/ 06</i></span><p class="fk">Motion &amp; Vídeo · 2024</p><h3>PBS Space Time</h3><p class="fd">Animações que traduzem física e astronomia em linguagem visual para o canal norte-americano PBS Space Time.</p><ul><li>Motion design</li><li>Diagramas animados</li><li>Gráficos de fórmulas</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/a9a025202036527.66c8b1be92d32.gif" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:3"><a class="ftc-a" href="#p258919771" data-open="258919771" aria-label="Abrir projeto Estrela Negra — identidade e vídeos"><div class="ftx"><span class="fn">04<i>/ 06</i></span><p class="fk">Motion &amp; Vídeo · 2026</p><h3>Estrela Negra — identidade e vídeos</h3><p class="fd">Identidade, animação e design de interação para o canal de divulgação científica Estrela Negra.</p><ul><li>Identidade visual</li><li>Posts e carrosséis</li><li>Vinhetas e animação</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b95880258919771.6b048825d0753.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:4"><a class="ftc-a" href="#p161005071" data-open="161005071" aria-label="Abrir projeto Condomínio Almarias — lançamento"><div class="ftx"><span class="fn">05<i>/ 06</i></span><p class="fk">Editorial &amp; Apresentações · 2023</p><h3>Condomínio Almarias — lançamento</h3><p class="fd">Identidade e materiais de lançamento imobiliário.</p><ul><li>Logotipo</li><li>Identidade</li><li>Materiais de venda</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/590482161005071.645d0e167e56c.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li><li class="ftc" style="--i:5"><a class="ftc-a" href="#p235438801" data-open="235438801" aria-label="Abrir projeto L&#x27;essence"><div class="ftx"><span class="fn">06<i>/ 06</i></span><p class="fk">Branding &amp; Identidade · 2026</p><h3>L&#x27;essence</h3><p class="fd">Direção de arte, design gráfico e logotipo para a marca L&#x27;essence.</p><ul><li>Logotipo</li><li>Direção de arte</li><li>Embalagem</li></ul><span class="fb">Ver projeto <i>→</i></span></div><div class="fim"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/9c6328235438801.69aee6a65defb.png" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div></a></li></ol>
+<section class="hz" id="destaques">
+  <div class="hz-pin">
+    <div class="wrap hz-h">
+      <div><div class="sn"><b>01</b><span>Destaques</span></div><h2>Projetos em destaque</h2></div>
+      <div class="hz-ct"><p><b id="hz-n">01</b><i>/ 06</i></p><span class="hz-bar"><i></i></span><small>role para percorrer</small></div>
+    </div>
+    <ol class="hz-t"><li class="hz-c"><a class="hz-a" href="#p100922573" data-open="100922573" aria-label="Abrir projeto Royal Horse — VFX e motion"><span class="hz-im"><img src="q100922573.jpg" alt="" decoding="async"><span class="hz-no">01</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>Royal Horse — VFX e motion</b><span>Motion &amp; Vídeo · 2020</span></span></a></li><li class="hz-c"><a class="hz-a" href="#p161005071" data-open="161005071" aria-label="Abrir projeto Condomínio Almarias — lançamento"><span class="hz-im"><img src="q161005071.jpg" alt="" decoding="async"><span class="hz-no">02</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>Condomínio Almarias — lançamento</b><span>Editorial &amp; Apresentações · 2023</span></span></a></li><li class="hz-c"><a class="hz-a" href="#p204359727" data-open="204359727" aria-label="Abrir projeto Open English — pós-produção para TV"><span class="hz-im"><img src="q204359727.jpg" alt="" decoding="async"><span class="hz-no">03</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>Open English — pós-produção para TV</b><span>Motion &amp; Vídeo · 2024</span></span></a></li><li class="hz-c"><a class="hz-a" href="#p202036527" data-open="202036527" aria-label="Abrir projeto PBS Space Time"><span class="hz-im"><img src="q202036527.jpg" alt="" decoding="async"><span class="hz-no">04</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>PBS Space Time</b><span>Motion &amp; Vídeo · 2024</span></span></a></li><li class="hz-c"><a class="hz-a" href="#p174187935" data-open="174187935" aria-label="Abrir projeto TRESemmé Liso Botox"><span class="hz-im"><img src="q174187935.jpg" alt="" decoding="async"><span class="hz-no">05</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>TRESemmé Liso Botox</b><span>Motion &amp; Vídeo · 2023</span></span></a></li><li class="hz-c"><a class="hz-a" href="#p182656139" data-open="182656139" aria-label="Abrir projeto Copag — baralhos e games"><span class="hz-im"><img src="q182656139.jpg" alt="" decoding="async"><span class="hz-no">06</span><span class="hz-go">↗</span></span><span class="hz-cap"><b>Copag — baralhos e games</b><span>Social &amp; Campanhas · 2024</span></span></a></li><li class="hz-c hz-all"><a href="#projetos"><span class="hz-im"><span class="hz-tx"><i>87</i>Ver todos<br>os projetos</span><span class="hz-go">→</span></span><span class="hz-cap"><b>Arquivo completo</b><span>2015 — 2026</span></span></a></li></ol>
   </div>
 </section>
 
@@ -733,10 +768,26 @@ const tb=$('#tb');if(tb)new MutationObserver(ask).observe(tb,{childList:true});
 /* cursor e brilho do hero */
 if(FINE&&!RM){const cur=$('#cur'),glow=$('.hero .glow');let mx=innerWidth*.7,my=innerHeight*.3,cx=mx,cy=my,gx=mx,gy=my,seen=false;
  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(!seen){seen=true;cx=mx;cy=my;cur&&cur.classList.add('on')}
-  const t=e.target.closest&&e.target.closest('a,button,[data-open]');if(cur){const pj=!!(t&&t.matches('.pc,.ftc-a'));cur.classList.toggle('pj',pj);cur.classList.toggle('lk',!!t&&!pj);cur.textContent=pj?'Ver':''}},{passive:true});
+  const t=e.target.closest&&e.target.closest('a,button,[data-open]');if(cur){const pj=!!(t&&t.matches('.pc,.hz-a'));cur.classList.toggle('pj',pj);cur.classList.toggle('lk',!!t&&!pj);cur.textContent=pj?'Ver':''}},{passive:true});
  document.addEventListener('mouseleave',()=>cur&&cur.classList.remove('on'));document.addEventListener('mouseenter',()=>seen&&cur&&cur.classList.add('on'));
  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;gx+=(mx-gx)*.06;gy+=(my-gy)*.06;if(cur)cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';if(glow&&scrollY<innerHeight)glow.style.transform='translate3d('+gx+'px,'+(gy+scrollY)+'px,0)';requestAnimationFrame(loop)})();
  $$('.btn.pri').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')})}
+})();</script>
+<script>(()=>{
+const hz=document.querySelector('.hz');if(!hz)return;
+const pin=hz.querySelector('.hz-pin'),tr=hz.querySelector('.hz-t'),no=hz.querySelector('#hz-n'),bar=hz.querySelector('.hz-bar i'),cards=[...hz.querySelectorAll('.hz-c')],n=cards.length-1;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:900px)');
+let maxX=0,on=false,tick=false;
+function size(){on=!small.matches&&!RM;hz.classList.toggle('pinned',on);if(!on){hz.style.height='';tr.style.transform='';return}
+ maxX=Math.max(0,tr.scrollWidth-innerWidth);hz.style.height=(innerHeight+maxX)+'px';draw()}
+function draw(){tick=false;if(!on)return;const r=hz.getBoundingClientRect(),tot=r.height-innerHeight;if(r.bottom<-50||r.top>innerHeight+50)return;
+ const pr=Math.min(1,Math.max(0,-r.top/(tot||1)));tr.style.transform='translate3d('+(-pr*maxX)+'px,0,0)';
+ if(bar)bar.style.transform='scaleX('+pr+')';
+ let best=0,bd=1e9;cards.forEach((c,i)=>{const cr=c.getBoundingClientRect(),cx=cr.left+cr.width/2,d=Math.abs(cx-innerWidth*.38);if(i<n&&d<bd){bd=d;best=i}
+  const im=c.querySelector('img');if(im)im.style.setProperty('--px',((cx-innerWidth/2)/innerWidth*-6).toFixed(2)+'%')});
+ if(no)no.textContent=String(best+1).padStart(2,'0')}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',size);small.addEventListener&&small.addEventListener('change',size);addEventListener('load',size);size();
 })();</script>
 </body>
 </html>
