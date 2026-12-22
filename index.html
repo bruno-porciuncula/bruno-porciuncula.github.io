@@ -483,6 +483,40 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 .hz-tx{font-family:var(--serif);font-size:clamp(30px,3.4vh + 1vw,52px);line-height:1;text-align:center;color:#F1F0EC}
 .hz-tx i{display:block;font-style:normal;font-size:2.4em;line-height:.9;color:var(--lav);margin-bottom:.12em}
 @media (max-width:900px){.hz-h{flex-direction:column;align-items:flex-start;gap:0}.hz-ct{display:none}.hz-t{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 12px;gap:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hz-t::-webkit-scrollbar{display:none}.hz-c{width:76vw;scroll-snap-align:center}.hz-im img{transform:none}.hz-cap{flex-direction:column;gap:6px}}
+/* v19: vídeos */
+.vd{padding:var(--sec) 0;background:#141517;border-top:1px solid var(--lined)}
+.vd .ph p a{display:inline-block;margin-top:8px;color:var(--lav);font-weight:500}
+.vd .ph p a:hover{color:#C2ADFF}
+.vd-g{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,27vw,380px);gap:clamp(14px,1.6vw,24px);align-items:stretch}
+.vd-p{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}
+.vd-p iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vd-po{position:absolute;inset:0;width:100%;height:100%;display:block;text-align:left}
+.vd-p.playing .vd-po{display:none}
+.vd-po img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .4s}
+.vd-po:hover img{transform:scale(1.03);filter:brightness(.8)}
+.vd-po::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,12,.78));pointer-events:none}
+.vd-pl{position:absolute;left:50%;top:50%;width:clamp(64px,7vw,104px);height:clamp(64px,7vw,104px);margin:calc(clamp(64px,7vw,104px)/-2) 0 0 calc(clamp(64px,7vw,104px)/-2);border-radius:50%;background:var(--lav);color:#141517;display:grid;place-items:center;z-index:1;transition:transform .45s var(--ease);box-shadow:0 0 0 0 rgba(169,140,255,.45);animation:vdp 2.4s ease-out infinite}
+.vd-pl svg{width:38%;height:38%;margin-left:6%}
+.vd-po:hover .vd-pl{transform:scale(1.1)}
+@keyframes vdp{0%{box-shadow:0 0 0 0 rgba(169,140,255,.45)}100%{box-shadow:0 0 0 26px rgba(169,140,255,0)}}
+.vd-cp{position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(14px,1.8vw,24px);z-index:1}
+.vd-cp b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,38px);line-height:1.05;color:#F1F0EC}
+.vd-cp small{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(238,237,233,.75)}
+.vd-l{list-style:none;position:relative;overflow-y:auto;border:1px solid var(--lined);border-radius:20px;padding:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.vd-l li{position:relative}
+.vd-g .vd-l{height:0;min-height:100%}
+.vd-i{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;border-radius:13px;text-align:left;transition:background .2s}
+.vd-i:hover{background:rgba(255,255,255,.05)}
+.vd-i.on{background:rgba(169,140,255,.14)}
+.vd-th{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#222328}
+.vd-th img{width:100%;height:100%;object-fit:cover}
+.vd-th i{position:absolute;right:5px;bottom:5px;padding:2px 6px;border-radius:5px;background:rgba(10,10,12,.78);font-style:normal;font-size:10px;font-weight:500;color:#EEEDE9}
+.vd-tx b{display:block;font-size:13.5px;font-weight:500;line-height:1.3;color:#EEEDE9}
+.vd-i.on .vd-tx b{color:var(--lav)}
+.vd-tx small{display:block;margin-top:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media (max-width:900px){.vd-g{grid-template-columns:1fr}.vd-p{border-radius:14px}.vd-g .vd-l{height:auto;min-height:0;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;border:0;padding:0 0 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.vd-l::-webkit-scrollbar{display:none}.vd-l li{flex:none;width:46vw;scroll-snap-align:start}.vd-i{grid-template-columns:1fr;gap:8px;align-items:start}}
+@media (prefers-reduced-motion:reduce){.vd-pl{animation:none}}
+.cl a.tel{flex-basis:100%;font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1;color:#F1F0EC}.cl a.tel::after{content:none}.cl a.tel:hover{color:var(--lav)}
 @media (hover:none),(pointer:coarse){#cur{display:none}}
 @media (prefers-reduced-motion:reduce){.stm .w{opacity:1}#pl,#cur{display:none}}
 </style>
@@ -491,7 +525,7 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 <div id="pl" aria-hidden="true"><span class="a">bp<i>*</i></span><b>0</b></div>
 <div id="pg" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div>
-<div class="fx"><a class="h" href="#destaques">Projetos</a><a class="h" href="#sobre">Sobre</a><a class="h" href="#contato">Contato</a><a class="c" href="curriculo.html">Currículo →</a></div>
+<div class="fx"><a class="h" href="#destaques">Projetos</a><a class="h" href="#videos">Vídeos</a><a class="h" href="#sobre">Sobre</a><a class="h" href="#contato">Contato</a><a class="c" href="curriculo.html">Currículo →</a></div>
 <main>
 <section class="hero" id="inicio">
   <div class="glow" aria-hidden="true"></div>
@@ -532,9 +566,19 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
   <div class="smq-l b" data-d="-1"><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span><span>Designer sênior<i>✳</i></span><span>Motion designer<i>✳</i></span><span>Diretor de arte<i>✳</i></span></div>
 </section>
 
+<section class="vd" id="videos">
+  <div class="wrap">
+    <div class="ph"><div><div class="sn"><b>02</b><span>Vídeos</span></div><h2>Motion e vídeo</h2></div><p>Uma seleção do meu Vimeo: reels, comerciais e filmes. <a class="vd-all" href="https://vimeo.com/user60620071" target="_blank" rel="noopener">Ver tudo no Vimeo ↗</a></p></div>
+    <div class="vd-g" data-r>
+      <div class="vd-p" id="vd-p"><button class="vd-po" id="vd-po" data-v="970972872" aria-label="Reproduzir vídeo"><img src="https://i.vimeocdn.com/video/1884651859-8f7f104fdefb326d82cce2b34c41db92fc718016b9465c5af6e0b3b058fc2ac7-d_1280?region=us" alt="" loading="lazy" decoding="async"><span class="vd-pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vd-cp"><b>Demo Reel 2024</b><small>Reel · 0:54</small></span></button></div>
+      <ol class="vd-l"><li><button class="vd-i on" data-v="970972872" data-th="https://i.vimeocdn.com/video/1884651859-8f7f104fdefb326d82cce2b34c41db92fc718016b9465c5af6e0b3b058fc2ac7-d_1280?region=us" data-t="Demo Reel 2024" data-m="Reel · 0:54"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1884651859-8f7f104fdefb326d82cce2b34c41db92fc718016b9465c5af6e0b3b058fc2ac7-d_320?region=us" alt="" loading="lazy" decoding="async"><i>0:54</i></span><span class="vd-tx"><b>Demo Reel 2024</b><small>Reel</small></span></button></li><li><button class="vd-i" data-v="954001317" data-th="https://i.vimeocdn.com/video/1864634936-963310fb97525b8bfeb07189b5a792589b36c258473d5906f268b92f24453f6b-d_1280?region=us" data-t="Open English — comercial de TV" data-m="Publicidade · 0:20"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1864634936-963310fb97525b8bfeb07189b5a792589b36c258473d5906f268b92f24453f6b-d_320?region=us" alt="" loading="lazy" decoding="async"><i>0:20</i></span><span class="vd-tx"><b>Open English — comercial de TV</b><small>Publicidade</small></span></button></li><li><button class="vd-i" data-v="1064273006" data-th="https://i.vimeocdn.com/video/1991555206-27958c744a4d031a314d629de0d0b813af45b7e584efda5816833cd11a31c3c4-d_1280?region=us" data-t="Open English × Minecraft" data-m="Publicidade · 0:20"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1991555206-27958c744a4d031a314d629de0d0b813af45b7e584efda5816833cd11a31c3c4-d_320?region=us" alt="" loading="lazy" decoding="async"><i>0:20</i></span><span class="vd-tx"><b>Open English × Minecraft</b><small>Publicidade</small></span></button></li><li><button class="vd-i" data-v="876069955" data-th="https://i.vimeocdn.com/video/1740871211-f2c2947b35a7e862f5f2ec951aa08a20b4daf9d743cf28ea8f8c00c589cfe8f9-d_1280?region=us" data-t="Almarias — filme de lançamento" data-m="Imobiliário · 5:57"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1740871211-f2c2947b35a7e862f5f2ec951aa08a20b4daf9d743cf28ea8f8c00c589cfe8f9-d_320?region=us" alt="" loading="lazy" decoding="async"><i>5:57</i></span><span class="vd-tx"><b>Almarias — filme de lançamento</b><small>Imobiliário</small></span></button></li><li><button class="vd-i" data-v="474146533" data-th="https://i.vimeocdn.com/video/985782853-99e776ff1d9b33fe8db6f5ba0205e4b670cd1fde471ed64918b1d8a8af74afd3-d_1280?region=us" data-t="Royal Horse — institucional" data-m="VFX e motion · 1:36"><span class="vd-th"><img src="https://i.vimeocdn.com/video/985782853-99e776ff1d9b33fe8db6f5ba0205e4b670cd1fde471ed64918b1d8a8af74afd3-d_320?region=us" alt="" loading="lazy" decoding="async"><i>1:36</i></span><span class="vd-tx"><b>Royal Horse — institucional</b><small>VFX e motion</small></span></button></li><li><button class="vd-i" data-v="840826786" data-th="https://i.vimeocdn.com/video/1690997273-e65adf50c2fbeb8153985ba8f6beb47edead2f1eecfaf31e8494eece5d8503f1-d_1280?region=us" data-t="TRESemmé — Liso Efeito Botox" data-m="Motion · 0:19"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1690997273-e65adf50c2fbeb8153985ba8f6beb47edead2f1eecfaf31e8494eece5d8503f1-d_320?region=us" alt="" loading="lazy" decoding="async"><i>0:19</i></span><span class="vd-tx"><b>TRESemmé — Liso Efeito Botox</b><small>Motion</small></span></button></li><li><button class="vd-i" data-v="1251410399" data-th="https://i.vimeocdn.com/video/2232270634-edd15a74d511cb2a8e2962427ea2fbd896f6a5e1ecacecabd44b63446dcc5584-d_1280?region=us" data-t="Estrela Negra — Vida fora da Terra" data-m="Divulgação científica · 4:26"><span class="vd-th"><img src="https://i.vimeocdn.com/video/2232270634-edd15a74d511cb2a8e2962427ea2fbd896f6a5e1ecacecabd44b63446dcc5584-d_320?region=us" alt="" loading="lazy" decoding="async"><i>4:26</i></span><span class="vd-tx"><b>Estrela Negra — Vida fora da Terra</b><small>Divulgação científica</small></span></button></li><li><button class="vd-i" data-v="756816957" data-th="https://i.vimeocdn.com/video/1520262516-221b42cbbbf574b329c6fa09b62c0476864a854ed4df5fc71eee5b072f6cfe39-d_1280?region=us" data-t="Renata — Grupo Selmi" data-m="Publicidade · 1:19"><span class="vd-th"><img src="https://i.vimeocdn.com/video/1520262516-221b42cbbbf574b329c6fa09b62c0476864a854ed4df5fc71eee5b072f6cfe39-d_320?region=us" alt="" loading="lazy" decoding="async"><i>1:19</i></span><span class="vd-tx"><b>Renata — Grupo Selmi</b><small>Publicidade</small></span></button></li><li><button class="vd-i" data-v="461037063" data-th="https://i.vimeocdn.com/video/962721677-0fc3de7ae45b2dc5516e703c5dc5abb6f895e30bc5b82e4639fb58f9755a91b0-d_1280?region=us" data-t="Reel 2020" data-m="Reel · 0:52"><span class="vd-th"><img src="https://i.vimeocdn.com/video/962721677-0fc3de7ae45b2dc5516e703c5dc5abb6f895e30bc5b82e4639fb58f9755a91b0-d_320?region=us" alt="" loading="lazy" decoding="async"><i>0:52</i></span><span class="vd-tx"><b>Reel 2020</b><small>Reel</small></span></button></li></ol>
+    </div>
+  </div>
+</section>
+
 <section class="proj" id="projetos">
   <div class="wrap">
-    <div class="ph"><div><div class="sn"><b>02</b><span>Arquivo</span></div><h2>Todos os projetos<sup>(87)</sup></h2></div><p>87 projetos de 2015 a 2026. Filtre por disciplina ou busque por cliente, ano ou ferramenta.</p></div>
+    <div class="ph"><div><div class="sn"><b>03</b><span>Arquivo</span></div><h2>Todos os projetos<sup>(87)</sup></h2></div><p>87 projetos de 2015 a 2026. Filtre por disciplina ou busque por cliente, ano ou ferramenta.</p></div>
     <div class="ftr"><div class="fl" role="group" aria-label="Filtrar por disciplina"><button class="on" data-d="">Tudo <sup>87</sup></button><button data-d="branding">Branding &amp; Identidade <sup>27</sup></button><button data-d="web">Web &amp; UI <sup>4</sup></button><button data-d="motion">Motion &amp; Vídeo <sup>24</sup></button><button data-d="social">Social &amp; Campanhas <sup>16</sup></button><button data-d="editorial">Editorial &amp; Apresentações <sup>6</sup></button><button data-d="ilustra">Ilustração &amp; 3D <sup>10</sup></button></div><label class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Buscar cliente, ano, ferramenta" aria-label="Buscar projetos"></label></div>
     <ul class="grid" id="tb" aria-live="polite"></ul>
     <div class="legend"><span id="cnt"></span><button id="more"></button></div>
@@ -547,7 +591,7 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 
 <section class="svc" id="servicos">
   <div class="wrap">
-    <div class="ph"><div><div class="sn"><b>03</b><span>O que faço</span></div><h2>Da ideia à marca em movimento</h2></div><p>Quatro frentes que costumo entregar juntas, do conceito à peça final animada.</p></div>
+    <div class="ph"><div><div class="sn"><b>04</b><span>O que faço</span></div><h2>Da ideia à marca em movimento</h2></div><p>Quatro frentes que costumo entregar juntas, do conceito à peça final animada.</p></div>
     <div class="nums">
       <div data-r><b>11<em>+</em></b><span>anos criando para marcas e agências</span></div>
       <div data-r><b>87</b><span>projetos publicados de 2015 a 2026</span></div>
@@ -564,7 +608,7 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 
 <section class="about" id="sobre">
   <div class="wrap abh">
-    <div class="ph"><div><div class="sn"><b>04</b><span>Sobre</span></div><h2>Sobre mim</h2></div><p><span class="tag"><i></i>Para recrutadores</span>O essencial em 30 segundos, com currículo em português e inglês logo abaixo.</p></div>
+    <div class="ph"><div><div class="sn"><b>05</b><span>Sobre</span></div><h2>Sobre mim</h2></div><p><span class="tag"><i></i>Para recrutadores</span>O essencial em 30 segundos, com currículo em português e inglês logo abaixo.</p></div>
     <dl class="facts" data-r>
       <div><dt>Cargo</dt><dd>Designer Sênior<small>Motion designer e diretor de arte</small></dd></div>
       <div><dt>Experiência</dt><dd>11+ anos<small>Agências, estúdios, produtoras e in-house</small></dd></div>
@@ -592,11 +636,11 @@ html:not(.rdy) .hero h1 .ri,html:not(.rdy) .hf,html:not(.rdy) .top{animation-pla
 <section class="contact" id="contato">
   <div class="smq" aria-hidden="true"><div class="smq-l a" data-d="1"><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span><span>Vamos trabalhar juntos<i>✳</i></span></div></div>
   <div class="wrap">
-    <div class="sn"><b>05</b><span>Contato</span></div>
+    <div class="sn"><b>06</b><span>Contato</span></div>
     <h2>Vamos conversar?</h2>
     <p class="in">Tem um projeto, uma vaga ou uma ideia? Respondo rápido por e-mail ou LinkedIn.</p>
     <a class="big" href="mailto:bruno.kh2@gmail.com">bruno.kh2@gmail.com</a>
-    <div class="cl"><button data-copy="bruno.kh2@gmail.com">copiar e-mail</button><a href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/kuragah" target="_blank" rel="noopener">Behance</a></div>
+    <div class="cl"><a class="tel" href="tel:+5511928182448">(11) 92818-2448</a><button data-copy="bruno.kh2@gmail.com">copiar e-mail</button><a href="https://www.linkedin.com/in/brunoporciuncula/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/kuragah" target="_blank" rel="noopener">Behance</a></div>
     <div class="fo"><span>© 2026 Bruno Porciúncula · São Paulo, Brasil</span><a href="#inicio">Voltar ao topo ↑</a></div>
   </div>
 </section>
@@ -788,6 +832,14 @@ function draw(){tick=false;if(!on)return;const r=hz.getBoundingClientRect(),tot=
  if(no)no.textContent=String(best+1).padStart(2,'0')}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(draw)}},{passive:true});
 addEventListener('resize',size);small.addEventListener&&small.addEventListener('change',size);addEventListener('load',size);size();
+})();</script>
+<script>(()=>{
+const box=document.querySelector('#vd-p');if(!box)return;const po=box.querySelector('#vd-po'),list=[...document.querySelectorAll('.vd-i')];
+function play(id){let f=box.querySelector('iframe');if(!f){f=document.createElement('iframe');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Vídeo';box.appendChild(f)}
+ f.src='https://player.vimeo.com/video/'+id+'?dnt=1&autoplay=1&title=0&byline=0&portrait=0';box.classList.add('playing')}
+po.addEventListener('click',()=>play(po.dataset.v));
+list.forEach(b=>b.addEventListener('click',()=>{list.forEach(x=>x.classList.toggle('on',x===b));po.dataset.v=b.dataset.v;po.querySelector('img').src=b.dataset.th;po.querySelector('.vd-cp b').textContent=b.dataset.t;po.querySelector('.vd-cp small').textContent=b.dataset.m;play(b.dataset.v);
+ if(matchMedia('(max-width:900px)').matches)box.scrollIntoView({behavior:'smooth',block:'center'})}));
 })();</script>
 </body>
 </html>
